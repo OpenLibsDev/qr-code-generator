@@ -1,0 +1,47 @@
+{
+  "name": "@openlibsdev/qr-code-generator",
+  "version": "1.0.0",
+  "description": "Styled QR codes: dot and corner shapes, colors and gradients, a logo in the middle, frames with a caption. Export to PNG, JPEG, WebP and SVG. Built on qr-code-styling.",
+  "type": "module",
+  "main": "./src/qr-code-generator.js",
+  "module": "./src/qr-code-generator.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/qr-code-generator.js"
+    }
+  },
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "openlibs",
+    "esm",
+    "browser",
+    "qr",
+    "code",
+    "generator"
+  ],
+  "license": "MIT",
+  "author": "OpenLibsDev",
+  "homepage": "https://openlibs.dev/en/app/qr-code-generator/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenLibsDev/qr-code-generator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OpenLibsDev/qr-code-generator/issues"
+  },
+  "dependencies": {
+    "@openlibsdev/image-forge": "^1.0.0",
+    "qr-code-styling": "^1.9.2"
+  }
+}
