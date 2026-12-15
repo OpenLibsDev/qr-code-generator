@@ -1,4 +1,4 @@
-// Type definitions for @openlibsdev/qr-code-generator 1.0.0
+// Type definitions for @openlibsdev/qr-code-generator 1.0.1
 // Generated from the library's own exports by tools/build_repos.py. Documentation: https://openlibs.dev/en/lib/qr-code-generator/
 /** Styled QR codes: dot and corner shapes, colors and gradients, a logo in the middle, frames with a caption. Export to PNG, JPEG, WebP and SVG. Built on qr-code-styling. */
 declare const QrCodeGenerator: {

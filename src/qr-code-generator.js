@@ -33,7 +33,7 @@
 import QRCodeStyling from "qr-code-styling";
 import { listNamedColors, namedColorTexts, findNamedColor } from "@openlibsdev/image-forge";
 
-const APP = { name: "QR-Code-Generator", version: "1.0.0", created: "2026-11-13" };
+const APP = { name: "QR-Code-Generator", version: "1.0.1", created: "2026-11-13" };
 
 const LISTS = {
     type: ["svg", "canvas"],

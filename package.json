@@ -1,6 +1,6 @@
 {
   "name": "@openlibsdev/qr-code-generator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Styled QR codes: dot and corner shapes, colors and gradients, a logo in the middle, frames with a caption. Export to PNG, JPEG, WebP and SVG. Built on qr-code-styling.",
   "type": "module",
   "main": "./src/qr-code-generator.js",
