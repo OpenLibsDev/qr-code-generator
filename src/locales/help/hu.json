@@ -1,0 +1,44 @@
+{
+ "sections": [
+  [
+   "Első lépések",
+   "Az előnézet jobb oldalon van (telefonon felül), és minden beállítással változik; a beállítási kártyák bal oldalon vannak (telefonon alul). Írja be a szöveget vagy a linket a „QR-adatok” részbe, alakítsa a kódot a további kártyákon, majd nyissa meg az „Exportálás” gombot az eszköztáron, és töltse le a képet."
+  ],
+  [
+   "QR-adatok",
+   "A szövegmező egyszerű szöveget, linket vagy kész Wi‑Fi- vagy vCard-szöveget fogad. A szélesség és a magasság a kép méretét adja meg pixelben, a margó a kód körüli üres sávot, amelyre a kameráknak szükségük van. Megjelenítés: SVG (vektoros, bármekkora méretben éles) vagy Canvas (raszteres). QR-forma: négyzet vagy kör."
+  ],
+  [
+   "QR-beállítások",
+   "A típusszám a QR verziója (1–40); a 0 a szöveg hosszához igazodva automatikusan választ. A mód a kódolás; a Byte bármilyen szöveghez jó. A hibajavítás (L, M, Q, H) azt adja meg, a kód mekkora része takarható le úgy, hogy még olvasható maradjon; logóval Q-t vagy H-t válasszon."
+  ],
+  [
+   "Pöttyök és sarkok",
+   "Válassza ki a pöttyök, a három külső saroknégyzet és a bennük lévő pöttyök formáját. Mindegyiknek saját kitöltése van: egy szín, vagy két szín közötti lineáris vagy sugaras színátmenet elforgatási szöggel. Minden színmezőnek van egy színgombja és egy mezője ImageMagick-színnévhez."
+  ],
+  [
+   "Háttér",
+   "A háttér egy szín, színátmenet vagy átlátszó (hogy a kódot bármilyen tervre rátehesse; mentse PNG, WebP vagy SVG formátumban). Tartson erős kontrasztot: világos háttéren a sötét pöttyök olvashatók a legjobban."
+  ],
+  [
+   "Kép a háttérben",
+   "A „Háttér” kártyán válassza a „Kép” lehetőséget és egy fájlt, vagy küldjön ide képet egy másik alkalmazásból, és jelölje be: „Hová kerüljön: Háttér”. „Illesztés”: Kitöltés, Belül marad, Nyújtás vagy Csempe; az „Átlátszatlanság” világosabbá teszi. A pontok maradjanak jól láthatóan sötétebbek a képnél, hogy a kód olvasható legyen."
+  ],
+  [
+   "Logó középen",
+   "Illesszen be egy képlinket, vagy töltsön fel egy fájlt (a feltöltött fájl a projektben marad). A képméret a kód logó által elfoglalt része (jó érték a 0,3–0,35), a képmargó a körülötte lévő hely. A „Pöttyök elrejtése a kép alatt” eltávolítja a logó mögötti pöttyöket. A „Logó eltávolítása” leveszi a logót."
+  ],
+  [
+   "Előbeállítások és keret",
+   "Egy előbeállítás kész stílusra cseréli a színeket és formákat; a „Minden visszaállítása” minden beállítást az elejére állít. A keret lekerekített szegélyt rajzol a kód köré saját színnel, vastagsággal és lekerekítéssel; csak SVG-megjelenítéssel működik."
+  ],
+  [
+   "JSON-beállítások",
+   "A szövegmező a new QRCodeStyling(options) számára átadott beállításobjektumot mutatja. Másolja ki saját kódjához, vagy szerkessze, és nyomja meg a „JSON alkalmazása” gombot."
+  ],
+  [
+   "Exportálás, importálás, visszavonás és napló",
+   "Az „Exportálás” ablakban adjon meg fájlnevet, válassza a PNG, JPEG, WebP vagy SVG formátumot, és nyomja meg a „Kép letöltése” gombot, vagy mentse az összes beállítást a logóval együtt projektként. Az „Importálás” betölt egy ilyen projektet vagy JSON-beállításfájlt; ott állítható vissza a nem mentett munka is. A Ctrl+Z / Ctrl+Y visszavon és újra végrehajt, a Ctrl+S megnyitja az exportálást; a napló a műveleteket és hibákat sorolja fel."
+  ]
+ ]
+}

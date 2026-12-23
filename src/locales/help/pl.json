@@ -1,0 +1,44 @@
+{
+ "sections": [
+  [
+   "Pierwsze kroki",
+   "Podgląd jest po prawej (na telefonie u góry) i zmienia się przy każdym ustawieniu; karty ustawień są po lewej (na telefonie na dole). Wpisz tekst lub link w „Dane QR”, nadaj kodowi styl w kolejnych kartach, a potem otwórz „Eksport” na pasku narzędzi, aby pobrać obraz."
+  ],
+  [
+   "Dane QR",
+   "Pole tekstowe przyjmuje zwykły tekst, link lub gotowy tekst Wi‑Fi albo vCard. Szerokość i wysokość ustalają rozmiar obrazu w pikselach, margines pustą ramkę wokół kodu, potrzebną aparatom. Renderowanie: SVG (wektor, ostry w każdym rozmiarze) lub Canvas (raster). Kształt QR: kwadrat lub koło."
+  ],
+  [
+   "Opcje QR",
+   "Numer typu to wersja QR (1–40); 0 dobiera ją automatycznie do długości tekstu. Tryb to kodowanie; Byte nadaje się do każdego tekstu. Korekcja błędów (L, M, Q, H) określa, jaką część kodu można zasłonić, by nadal dał się odczytać; z logo wybierz Q lub H."
+  ],
+  [
+   "Kropki i narożniki",
+   "Wybierz kształt kropek, trzech zewnętrznych kwadratów w narożnikach i kropek w ich środku. Każdy element ma własne wypełnienie: jeden kolor albo gradient liniowy lub radialny między dwoma kolorami z kątem obrotu. Każde pole koloru ma przycisk koloru i pole na nazwę koloru ImageMagick."
+  ],
+  [
+   "Tło",
+   "Tło to jeden kolor, gradient lub przezroczystość (by położyć kod na dowolnym projekcie; zapisz go jako PNG, WebP lub SVG). Zachowaj wysoki kontrast: ciemne kropki na jasnym tle czytają się najlepiej."
+  ],
+  [
+   "Obraz w tle",
+   "Na karcie „Tło” wybierz „Obraz” i plik albo wyślij tu obraz z innej aplikacji i zaznacz „Gdzie wstawić: Tło”. „Dopasowanie”: Wypełnij, Zmieść w środku, Rozciągnij lub Kafelki; „Krycie” go rozjaśnia. Kropki muszą pozostać wyraźnie ciemniejsze od obrazu, aby kod dał się odczytać."
+  ],
+  [
+   "Logo w środku",
+   "Wklej link do obrazu lub wgraj plik (wgrany plik jest przechowywany w projekcie). Rozmiar obrazu to część kodu zajęta przez logo (dobra wartość to 0,3–0,35), margines obrazu to odstęp wokół niego. „Ukryj kropki pod obrazem” usuwa kropki za logo. „Usuń logo” je zabiera."
+  ],
+  [
+   "Ustawienia gotowe i ramka",
+   "Gotowe ustawienie zastępuje kolory i kształty gotowym stylem; „Resetuj wszystko” przywraca wszystkie ustawienia do początku. Ramka rysuje zaokrąglone obramowanie wokół kodu z własnym kolorem, grubością i zaokrągleniem; działa tylko przy renderowaniu SVG."
+  ],
+  [
+   "Opcje JSON",
+   "Pole tekstowe pokazuje obiekt opcji przekazywany do new QRCodeStyling(options). Skopiuj go do własnego kodu albo zmień i naciśnij „Zastosuj JSON”."
+  ],
+  [
+   "Eksport, import, cofanie i dziennik",
+   "W „Eksporcie” wpisz nazwę pliku, wybierz PNG, JPEG, WebP lub SVG i naciśnij „Pobierz obraz” albo zapisz wszystkie ustawienia z logo jako projekt. „Import” wczytuje taki projekt lub plik JSON z opcjami; tam też przywraca się niezapisaną pracę. Ctrl+Z / Ctrl+Y cofają i ponawiają, Ctrl+S otwiera eksport; dziennik pokazuje działania i błędy."
+  ]
+ ]
+}

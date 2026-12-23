@@ -1,0 +1,44 @@
+{
+ "sections": [
+  [
+   "Začínáme",
+   "Náhled je vpravo (na telefonu nahoře) a mění se s každým nastavením; karty nastavení jsou vlevo (na telefonu dole). Napište text nebo odkaz do „Data QR“, upravte vzhled kódu v dalších kartách a pak otevřete „Export“ na panelu nástrojů a stáhněte obrázek."
+  ],
+  [
+   "Data QR",
+   "Textové pole přijímá prostý text, odkaz nebo hotový text Wi‑Fi či vCard. Šířka a výška určují velikost obrázku v pixelech, okraj prázdný pruh kolem kódu, který potřebují fotoaparáty. Vykreslení: SVG (vektor, ostrý v každé velikosti) nebo Canvas (rastr). Tvar QR: čtverec nebo kruh."
+  ],
+  [
+   "Možnosti QR",
+   "Číslo typu je verze QR (1–40); 0 ji zvolí automaticky podle délky textu. Režim je kódování; Byte funguje pro jakýkoli text. Oprava chyb (L, M, Q, H) určuje, jakou část kódu lze zakrýt, aby byl stále čitelný; s logem zvolte Q nebo H."
+  ],
+  [
+   "Tečky a rohy",
+   "Zvolte tvar teček, tří vnějších rohových čtverců a teček uvnitř nich. Každý prvek má vlastní výplň: jednu barvu nebo lineární či kruhový přechod mezi dvěma barvami s úhlem otočení. Každé pole barvy má tlačítko barvy a pole pro název barvy ImageMagick."
+  ],
+  [
+   "Pozadí",
+   "Pozadí je jedna barva, přechod nebo průhledné (aby šel kód položit na jakýkoli návrh; uložte ho jako PNG, WebP nebo SVG). Držte vysoký kontrast: tmavé tečky na světlém pozadí se čtou nejlépe."
+  ],
+  [
+   "Obrázek na pozadí",
+   "V kartě „Pozadí“ zvolte „Obrázek“ a soubor, nebo sem pošlete obrázek z jiné aplikace a zaškrtněte „Kam vložit: Pozadí“. „Přizpůsobení“: Vyplnit, Vměstnat, Roztáhnout nebo Dlaždice; „Krytí“ ho zesvětlí. Tečky musí zůstat výrazně tmavší než obrázek, aby šel kód přečíst."
+  ],
+  [
+   "Logo uprostřed",
+   "Vložte odkaz na obrázek nebo nahrajte soubor (nahraný soubor se uloží do projektu). Velikost obrázku je podíl kódu, který logo zabírá (dobrá hodnota je 0,3–0,35), okraj obrázku mezera kolem něj. „Skrýt tečky pod obrázkem“ odstraní tečky za logem. „Odebrat logo“ ho odstraní."
+  ],
+  [
+   "Předvolby a rámeček",
+   "Předvolba nahradí barvy a tvary hotovým stylem; „Obnovit vše“ vrátí všechna nastavení na začátek. Rámeček kreslí zaoblený okraj kolem kódu s vlastní barvou, šířkou a zaoblením; funguje jen při vykreslení SVG."
+  ],
+  [
+   "Možnosti JSON",
+   "Textové pole ukazuje objekt možností předávaný do new QRCodeStyling(options). Zkopírujte ho do vlastního kódu, nebo ho upravte a stiskněte „Použít JSON“."
+  ],
+  [
+   "Export, import, zpět a deník",
+   "V „Exportu“ zadejte název souboru, zvolte PNG, JPEG, WebP nebo SVG a stiskněte „Stáhnout obrázek“, nebo uložte všechna nastavení s logem jako projekt. „Import“ načte takový projekt nebo soubor JSON s možnostmi; obnovuje se tam i neuložená práce. Ctrl+Z / Ctrl+Y vrací a opakuje, Ctrl+S otevře export; deník ukazuje akce a chyby."
+  ]
+ ]
+}

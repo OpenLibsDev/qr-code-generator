@@ -1,0 +1,44 @@
+{
+ "sections": [
+  [
+   "Primii pași",
+   "Previzualizarea este în dreapta (sus pe telefon) și se schimbă cu fiecare setare; cardurile de setări sunt în stânga (jos pe telefon). Scrieți textul sau linkul în „Date QR”, stilizați codul în cardurile următoare, apoi deschideți „Exportă” din bara de instrumente pentru a descărca imaginea."
+  ],
+  [
+   "Date QR",
+   "Câmpul de text primește text simplu, un link sau un text Wi‑Fi ori vCard gata făcut. Lățimea și înălțimea stabilesc mărimea imaginii în pixeli, marginea spațiul gol din jurul codului de care au nevoie camerele. Randare: SVG (vectorial, clar la orice mărime) sau Canvas (raster). Forma QR: pătrat sau cerc."
+  ],
+  [
+   "Opțiuni QR",
+   "Numărul de tip este versiunea QR (1–40); 0 o alege automat după lungimea textului. Modul este codarea; Byte merge pentru orice text. Corecția erorilor (L, M, Q, H) arată cât din cod poate fi acoperit rămânând lizibil; cu siglă alegeți Q sau H."
+  ],
+  [
+   "Puncte și colțuri",
+   "Alegeți forma punctelor, a celor trei pătrate exterioare din colțuri și a punctelor din interiorul lor. Fiecare are propria umplere: o culoare sau un degrade liniar ori radial între două culori, cu unghi de rotire. Fiecare câmp de culoare are un buton de culoare și un câmp pentru un nume de culoare ImageMagick."
+  ],
+  [
+   "Fundal",
+   "Fundalul este o culoare, un degrade sau transparent (pentru a pune codul pe orice design; salvați-l în PNG, WebP sau SVG). Păstrați un contrast puternic: punctele închise pe fundal deschis se citesc cel mai bine."
+  ],
+  [
+   "Imagine pe fundal",
+   "În cardul „Fundal” alegeți „Imagine” și un fișier sau trimiteți aici o imagine din altă aplicație și bifați „Unde se pune: Fundal”. „Încadrare”: Acoperă, Încadrează în interior, Întinde sau Mozaic; „Opacitate” o face mai deschisă. Punctele trebuie să rămână vizibil mai închise decât imaginea, ca să se citească codul."
+  ],
+  [
+   "Siglă în centru",
+   "Lipiți linkul unei imagini sau încărcați un fișier (un fișier încărcat rămâne în proiect). Mărimea imaginii este partea din cod ocupată de siglă (0,3–0,35 e o valoare bună), marginea imaginii spațiul din jurul ei. „Ascunde punctele de sub imagine” șterge punctele din spatele siglei. „Elimină sigla” o scoate."
+  ],
+  [
+   "Presetări și chenar",
+   "O presetare înlocuiește culorile și formele cu un stil gata făcut; „Resetează tot” readuce toate setările la început. Chenarul desenează o margine rotunjită în jurul codului, cu culoare, grosime și rotunjire proprii; funcționează doar cu randarea SVG."
+  ],
+  [
+   "Opțiuni JSON",
+   "Caseta de text arată obiectul de opțiuni transmis către new QRCodeStyling(options). Copiați-l pentru propriul cod sau modificați-l și apăsați „Aplică JSON”."
+  ],
+  [
+   "Export, import, anulare și jurnal",
+   "În „Exportă” introduceți numele fișierului, alegeți PNG, JPEG, WebP sau SVG și apăsați „Descarcă imaginea”, sau salvați toate setările împreună cu sigla ca proiect. „Importă” încarcă un astfel de proiect sau un fișier JSON de opțiuni; tot acolo se recuperează lucrul nesalvat. Ctrl+Z / Ctrl+Y anulează și refac, Ctrl+S deschide exportul; jurnalul arată acțiunile și erorile."
+  ]
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "sections": [
+  [
+   "Primers passos",
+   "La previsualització és a la dreta (a dalt al mòbil) i canvia amb cada ajust; les targetes d'ajustos són a l'esquerra (a baix al mòbil). Escriviu el text o l'enllaç a «Dades QR», doneu estil al codi a les targetes següents i obriu «Exporta» a la barra d'eines per descarregar la imatge."
+  ],
+  [
+   "Dades QR",
+   "El camp de text admet text simple, un enllaç o text de Wi‑Fi o vCard ja preparat. L'amplada i l'alçada fixen la mida de la imatge en píxels, el marge la vora buida al voltant del codi que necessiten les càmeres. Renderització: SVG (vectorial, nítid a qualsevol mida) o Canvas (ràster). Forma del QR: quadrat o cercle."
+  ],
+  [
+   "Opcions QR",
+   "El número de tipus és la versió del QR (1–40); 0 la tria automàticament segons la llargada del text. El mode és la codificació; Byte serveix per a qualsevol text. La correcció d'errors (L, M, Q, H) indica quina part del codi es pot tapar i continuar llegint-se; amb logotip feu servir Q o H."
+  ],
+  [
+   "Punts i cantonades",
+   "Trieu la forma dels punts, dels tres quadrats exteriors de les cantonades i dels punts de dins. Cadascun té el seu emplenament: un color o un degradat lineal o radial entre dos colors amb un angle de gir. Cada camp de color té un botó de color i un camp per a un nom de color d'ImageMagick."
+  ],
+  [
+   "Fons",
+   "El fons és un color, un degradat o transparent (per posar el codi sobre qualsevol disseny; deseu-lo en PNG, WebP o SVG). Mantingueu un contrast alt: els punts foscos sobre fons clar es llegeixen millor."
+  ],
+  [
+   "Imatge de fons",
+   "A la targeta «Fons» trieu «Imatge» i un fitxer, o envieu aquí una imatge des d’una altra aplicació i marqueu «On posar-ho: Fons». «Ajust»: Cobreix, Encaixa a dins, Estira o Mosaic; «Opacitat» l’aclareix. Els punts han de quedar clarament més foscos que la imatge perquè el codi es llegeixi."
+  ],
+  [
+   "Logotip al centre",
+   "Enganxeu l'enllaç d'una imatge o pugeu un fitxer (un fitxer pujat es desa dins del projecte). La mida de la imatge és la part del codi que ocupa el logotip (0,3–0,35 és un bon valor), el marge l'espai al voltant. «Amaga els punts sota la imatge» esborra els punts darrere el logotip. «Treu el logotip» l'elimina."
+  ],
+  [
+   "Predefinits i marc",
+   "Un predefinit substitueix colors i formes per un estil a punt; «Restableix-ho tot» torna cada ajust a l'inici. El marc dibuixa una vora arrodonida al voltant del codi amb color, gruix i arrodoniment propis; només funciona amb la renderització SVG."
+  ],
+  [
+   "Opcions JSON",
+   "El quadre de text mostra l'objecte d'opcions que es passa a new QRCodeStyling(options). Copieu-lo per al vostre codi, o editeu-lo i premeu «Aplica el JSON»."
+  ],
+  [
+   "Exportar, importar, desfer i registre",
+   "A «Exporta» escriviu un nom de fitxer, trieu PNG, JPEG, WebP o SVG i premeu «Descarrega la imatge», o deseu tots els ajustos amb el logotip com a projecte. «Importa» carrega aquest projecte o un fitxer JSON d'opcions; també s'hi recupera la feina no desada. Ctrl+Z / Ctrl+Y desfan i refan, Ctrl+S obre l'exportació; el registre mostra accions i errors."
+  ]
+ ]
+}

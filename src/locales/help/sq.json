@@ -1,0 +1,44 @@
+{
+ "sections": [
+  [
+   "Hapat e parë",
+   "Pamja paraprake është djathtas (në telefon lart) dhe ndryshon me çdo cilësim; kartat e cilësimeve janë majtas (në telefon poshtë). Shkruani tekstin ose lidhjen te „Të dhënat QR“, jepini stil kodit në kartat në vijim, pastaj hapni „Eksporto“ në shiritin e veglave për të shkarkuar figurën."
+  ],
+  [
+   "Të dhënat QR",
+   "Fusha e tekstit pranon tekst të thjeshtë, një lidhje ose tekst të gatshëm Wi‑Fi apo vCard. Gjerësia dhe lartësia caktojnë madhësinë e figurës në piksel, mënjana hapësirën bosh rreth kodit që u duhet kamerave. Vizatimi: SVG (vektor, i qartë në çdo madhësi) ose Canvas (raster). Forma e QR: katror ose rreth."
+  ],
+  [
+   "Opsionet QR",
+   "Numri i tipit është versioni QR (1–40); 0 e zgjedh vetë sipas gjatësisë së tekstit. Mënyra është kodimi; Byte vlen për çdo tekst. Korrigjimi i gabimeve (L, M, Q, H) tregon sa pjesë e kodit mund të mbulohet dhe të lexohet ende; me logo zgjidhni Q ose H."
+  ],
+  [
+   "Pikat dhe këndet",
+   "Zgjidhni formën e pikave, të tre katrorëve të jashtëm në kënde dhe të pikave brenda tyre. Secili ka mbushjen e vet: një ngjyrë ose një gradient linear apo radial mes dy ngjyrave me kënd rrotullimi. Çdo fushë ngjyre ka një buton ngjyre dhe një fushë për emër ngjyre ImageMagick."
+  ],
+  [
+   "Sfondi",
+   "Sfondi është një ngjyrë, një gradient ose transparent (për ta vendosur kodin mbi çdo dizajn; ruajeni në PNG, WebP ose SVG). Mbani kontrast të fortë: pikat e errëta mbi sfond të çelët lexohen më mirë."
+  ],
+  [
+   "Foto në sfond",
+   "Te karta «Sfondi» zgjidhni «Figurë» dhe një skedar, ose dërgoni këtu një foto nga një aplikacion tjetër dhe shënoni «Ku të vendoset: Sfondi». «Përshtatja»: Mbulo, Përshtat brenda, Shtrije ose Pllaka; «Patejdukshmëria» e bën më të çelët. Pikat duhet të mbeten qartë më të errëta se fotoja që kodi të lexohet."
+  ],
+  [
+   "Logo në qendër",
+   "Ngjitni lidhjen e një figure ose ngarkoni një skedar (skedari i ngarkuar ruhet brenda projektit). Madhësia e figurës është pjesa e kodit që zë logoja (0,3–0,35 është vlerë e mirë), mënjana e figurës hapësira rreth saj. „Fshih pikat nën figurë“ heq pikat pas logos. „Hiq logon“ e largon."
+  ],
+  [
+   "Paracaktimet dhe korniza",
+   "Një paracaktim i zëvendëson ngjyrat dhe format me një stil të gatshëm; „Rivendos gjithçka“ i kthen të gjitha cilësimet në fillim. Korniza vizaton një buzë të rrumbullakosur rreth kodit me ngjyrë, trashësi dhe rrumbullakim të vetin; punon vetëm me vizatimin SVG."
+  ],
+  [
+   "Opsionet JSON",
+   "Kutia e tekstit tregon objektin e opsioneve që i kalohet new QRCodeStyling(options). Kopjojeni për kodin tuaj ose ndryshojeni dhe shtypni „Zbato JSON“."
+  ],
+  [
+   "Eksporti, importi, zhbërja dhe ditari",
+   "Te „Eksporto“ shkruani emrin e skedarit, zgjidhni PNG, JPEG, WebP ose SVG dhe shtypni „Shkarko figurën“, ose ruani të gjitha cilësimet me logon si projekt. „Importo“ ngarkon një projekt të tillë ose një skedar JSON me opsione; aty rikthehet edhe puna e paruajtur. Ctrl+Z / Ctrl+Y zhbëjnë dhe ribëjnë, Ctrl+S hap eksportin; ditari tregon veprimet dhe gabimet."
+  ]
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "sections": [
+  [
+   "Memulai",
+   "Pratinjau ada di kanan (di atas pada ponsel) dan berubah di setiap pengaturan; kartu pengaturan ada di kiri (di bawah pada ponsel). Ketik teks atau tautan di “Data QR”, atur gaya kode di kartu berikutnya, lalu buka “Ekspor” di bilah alat untuk mengunduh gambar."
+  ],
+  [
+   "Data QR",
+   "Kolom teks menerima teks biasa, tautan, atau teks Wi‑Fi atau vCard yang sudah jadi. Lebar dan tinggi menentukan ukuran gambar dalam piksel, margin menentukan tepi kosong di sekitar kode yang dibutuhkan kamera. Render: SVG (vektor, tajam di ukuran apa pun) atau Canvas (raster). Bentuk QR: persegi atau lingkaran."
+  ],
+  [
+   "Opsi QR",
+   "Nomor tipe adalah versi QR (1–40); 0 memilihnya otomatis sesuai panjang teks. Mode adalah pengodean; Byte cocok untuk teks apa pun. Koreksi kesalahan (L, M, Q, H) menentukan seberapa banyak kode boleh tertutup dan tetap terbaca; dengan logo gunakan Q atau H."
+  ],
+  [
+   "Titik dan sudut",
+   "Pilih bentuk titik, tiga persegi sudut luar, dan titik di dalamnya. Masing-masing punya isian sendiri: satu warna atau gradien linear atau radial antara dua warna dengan sudut putar. Setiap kolom warna punya tombol warna dan kolom untuk nama warna ImageMagick."
+  ],
+  [
+   "Latar",
+   "Latar berupa satu warna, gradien, atau transparan (untuk menaruh kode di desain apa pun; simpan sebagai PNG, WebP, atau SVG). Jaga kontras tinggi: titik gelap di latar terang paling mudah dibaca."
+  ],
+  [
+   "Gambar latar",
+   "Di kartu “Latar” pilih “Gambar” lalu sebuah berkas, atau kirim gambar ke sini dari aplikasi lain dan centang “Ditaruh di mana: Latar belakang”. “Penyesuaian”: Tutupi, Muat di dalam, Regangkan atau Ubin; “Opasitas” membuatnya lebih terang. Titik-titik harus tetap jauh lebih gelap daripada gambar agar kode terbaca."
+  ],
+  [
+   "Logo di tengah",
+   "Tempel tautan gambar atau unggah file (file yang diunggah disimpan di dalam proyek). Ukuran gambar adalah bagian kode yang ditempati logo (0,3–0,35 nilai yang baik), margin gambar adalah jarak di sekitarnya. “Sembunyikan titik di bawah gambar” menghapus titik di belakang logo. “Hapus logo” menyingkirkannya."
+  ],
+  [
+   "Preset dan bingkai",
+   "Preset mengganti warna dan bentuk dengan gaya siap pakai; “Atur ulang semua” mengembalikan semua pengaturan ke awal. Bingkai menggambar tepi membulat di sekitar kode dengan warna, ketebalan, dan kelengkungan sendiri; hanya berfungsi dengan render SVG."
+  ],
+  [
+   "Opsi JSON",
+   "Kotak teks menampilkan objek opsi yang diberikan ke new QRCodeStyling(options). Salin untuk kode Anda sendiri, atau ubah lalu tekan “Terapkan JSON”."
+  ],
+  [
+   "Ekspor, impor, urungkan, dan jurnal",
+   "Di “Ekspor” masukkan nama file, pilih PNG, JPEG, WebP, atau SVG lalu tekan “Unduh gambar”, atau simpan semua pengaturan beserta logo sebagai proyek. “Impor” memuat proyek tersebut atau file JSON opsi; pekerjaan yang belum disimpan juga dipulihkan di sana. Ctrl+Z / Ctrl+Y mengurungkan dan mengulangi, Ctrl+S membuka ekspor; jurnal menampilkan tindakan dan kesalahan."
+  ]
+ ]
+}

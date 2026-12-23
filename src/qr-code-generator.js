@@ -4,7 +4,7 @@
  * Logic only: no page wiring, no storage, no external URLs. The engine and
  * the named colors are bare specifiers resolved by the page's import map:
  *   "qr-code-styling"  the engine (ES module build)
- *   "@openlibsdev/image-forge"      ImageMagick's named colors for the color fields
+ *   "image-forge"      ImageMagick's named colors for the color fields
  *
  * The settings are one flat object (see DEFAULTS): easy to bind to form
  * fields, to keep in undo history and to save as a project. Helpers turn it
@@ -18,11 +18,14 @@
  *   QrCodeGenerator.toOptions(state)    // -> new QRCodeStyling(options) object (the "JSON options")
  *   QrCodeGenerator.fromOptions(json)   // -> flat state from such an object
  *   QrCodeGenerator.applyPreset(state, "classic")   // a ready style; keeps text, size and file settings
- *   QrCodeGenerator.backgroundOf(state)             // the background as an ImageForge.Background description (none/color/gradient)
+ *   QrCodeGenerator.backgroundOf(state)             // the background as an ImageForge.Background description (none/color/gradient/image)
  *   QrCodeGenerator.withBackground(state, bg)       // a state with that background (what the shared "Background" block gives)
  *
  * The centre image is part of the state: `imageUrl` (a link) or `imageData`
  * (a data: URL of an uploaded file, which wins over the link).
+ * A picture as the background (1.1): backgroundColorMode "image" with `backgroundImage` (a data: URL or a link),
+ * `backgroundImageFit` (cover | contain | stretch | tile) and `backgroundImageOpacity`; the picture is drawn under the
+ * code in SVG, and PNG / JPEG / WebP are drawn from that SVG, so every format looks the same.
  *
  * License: MIT.
  *
@@ -33,7 +36,7 @@
 import QRCodeStyling from "qr-code-styling";
 import { listNamedColors, namedColorTexts, findNamedColor } from "@openlibsdev/image-forge";
 
-const APP = { name: "QR-Code-Generator", version: "1.0.1", created: "2026-11-13" };
+const APP = { name: "QR-Code-Generator", version: "1.1.0", created: "2026-11-13" };
 
 const LISTS = {
     type: ["svg", "canvas"],
@@ -45,7 +48,8 @@ const LISTS = {
     cornersDotType: ["dot", "square", "rounded", "dots", "classy", "classy-rounded", "extra-rounded"],
     gradientType: ["linear", "radial"],
     colorMode: ["single", "gradient"],
-    backgroundColorMode: ["single", "gradient", "transparent"],
+    backgroundColorMode: ["single", "gradient", "transparent", "image"],
+    backgroundImageFit: ["cover", "contain", "stretch", "tile"],
     crossOrigin: ["anonymous", "use-credentials", ""],
     extension: ["png", "jpeg", "webp", "svg"],
     preset: ["openlibs", "classic", "purple", "transparent"]
@@ -58,6 +62,7 @@ const DEFAULTS = Object.freeze({
     cornersSquareType: "extra-rounded", cornersSquareColorMode: "single", cornersSquareColor: "#6ee7b7", cornersSquareGradientType: "linear", cornersSquareGradient1: "#6ee7b7", cornersSquareGradient2: "#ffffff", cornersSquareRotation: 0,
     cornersDotType: "dot", cornersDotColorMode: "single", cornersDotColor: "#ffffff", cornersDotGradientType: "linear", cornersDotGradient1: "#ffffff", cornersDotGradient2: "#11c579", cornersDotRotation: 0,
     backgroundColorMode: "single", backgroundColor: "#07120f", backgroundGradientType: "linear", backgroundGradient1: "#07120f", backgroundGradient2: "#123d33", backgroundRotation: 0,
+    backgroundImage: "", backgroundImageFit: "cover", backgroundImageOpacity: 1,
     imageUrl: "", imageData: "", imageSize: 0.35, imageMargin: 6, crossOrigin: "anonymous", hideBackgroundDots: true, saveAsBlob: true,
     fileName: "openlibs-qr", extension: "png", enableBorder: false, borderColor: "#ffffff", borderWidth: 12, borderRadius: 44
 });
@@ -87,13 +92,13 @@ const PRESETS = {
 const RANGES = {
     width: [120, 1200], height: [120, 1200], margin: [0, 80], typeNumber: [0, 40],
     dotsRotation: [0, 360], cornersSquareRotation: [0, 360], cornersDotRotation: [0, 360], backgroundRotation: [0, 360],
-    imageSize: [0.1, 0.7], imageMargin: [0, 80], borderWidth: [1, 80], borderRadius: [0, 160]
+    imageSize: [0.1, 0.7], imageMargin: [0, 80], backgroundImageOpacity: [0, 1], borderWidth: [1, 80], borderRadius: [0, 160]
 };
 const COLOR_KEYS = Object.keys(DEFAULTS).filter(function (k) { return /Color$|Gradient[12]$/.test(k) && !/ColorMode$/.test(k); });
 const ONE_OF = {
     type: "type", shape: "shape", mode: "mode", errorCorrectionLevel: "errorCorrectionLevel", dotsType: "dotsType",
     cornersSquareType: "cornersSquareType", cornersDotType: "cornersDotType", extension: "extension", crossOrigin: "crossOrigin",
-    dotsColorMode: "colorMode", cornersSquareColorMode: "colorMode", cornersDotColorMode: "colorMode", backgroundColorMode: "backgroundColorMode",
+    dotsColorMode: "colorMode", cornersSquareColorMode: "colorMode", cornersDotColorMode: "colorMode", backgroundColorMode: "backgroundColorMode", backgroundImageFit: "backgroundImageFit",
     dotsGradientType: "gradientType", cornersSquareGradientType: "gradientType", cornersDotGradientType: "gradientType", backgroundGradientType: "gradientType"
 };
 
@@ -148,7 +153,7 @@ function toOptions(state) {
         dotsOptions: Object.assign(colorPart(s, "dots", "dotsType"), { roundSize: s.roundSize }),
         cornersSquareOptions: colorPart(s, "cornersSquare", "cornersSquareType"),
         cornersDotOptions: colorPart(s, "cornersDot", "cornersDotType"),
-        backgroundOptions: s.backgroundColorMode === "transparent" ? { color: "transparent" }
+        backgroundOptions: s.backgroundColorMode === "transparent" || s.backgroundColorMode === "image" ? { color: "transparent" }
             : s.backgroundColorMode === "gradient" ? { gradient: gradientOf(s, "background") } : { color: s.backgroundColor }
     };
     const image = s.imageData || s.imageUrl.trim();
@@ -216,13 +221,19 @@ function alphaHex(color, opacity) {
 function stopColor(st) { return typeof st === "string" ? st : (st && st.color) || "#000000"; }
 function backgroundOf(state) {
     const s = normalize(state);
-    if (s.backgroundColorMode === "transparent") return { type: "transparent" };
+    if (s.backgroundColorMode === "transparent" || (s.backgroundColorMode === "image" && !s.backgroundImage)) return { type: "transparent" };
+    if (s.backgroundColorMode === "image") return { type: "image", image: { src: s.backgroundImage, fit: s.backgroundImageFit }, opacity: s.backgroundImageOpacity };
     if (s.backgroundColorMode === "gradient") return { type: "gradient", gradient: { kind: s.backgroundGradientType, angle: (s.backgroundRotation + 90) % 360, stops: [s.backgroundGradient1, s.backgroundGradient2] } };
     return { type: "color", color: s.backgroundColor };
 }
 function withBackground(state, bg) {
     const s = Object.assign({}, normalize(state)), op = bg && bg.opacity != null ? Number(bg.opacity) : 1;
     if (!bg || bg.type === "transparent" || bg.type === "none" || op <= 0) s.backgroundColorMode = "transparent";
+    else if (bg.type === "image") {
+        const im = bg.image || {};
+        if (!im.src) s.backgroundColorMode = "transparent";
+        else { s.backgroundColorMode = "image"; s.backgroundImage = String(im.src); s.backgroundImageFit = im.fit || "cover"; s.backgroundImageOpacity = op; }
+    }
     else if (bg.type === "color") { s.backgroundColorMode = "single"; s.backgroundColor = alphaHex(bg.color || "#ffffff", op); }
     else if (bg.type === "gradient" && bg.gradient) {
         const g = bg.gradient, st = g.stops || [];
@@ -247,13 +258,44 @@ function frameExtension(state) {
     };
 }
 
+/* The background picture drawn under an SVG code (an extension of the engine, put first so the code is on top). */
+function backgroundImageExtension(state) {
+    const s = normalize(state);
+    return function (svg, options) {
+        const doc = svg.ownerDocument, NS = "http://www.w3.org/2000/svg", w = Number(options.width || 300), h = Number(options.height || 300);
+        const img = doc.createElementNS(NS, "image");
+        img.setAttribute("href", s.backgroundImage);
+        if (s.backgroundImageOpacity < 1) img.setAttribute("opacity", String(s.backgroundImageOpacity));
+        let node = img;
+        if (s.backgroundImageFit === "tile") {
+            // the picture at its own size, repeated: a pattern of one picture (its size is read from the picture itself)
+            const id = "olBgTile" + Math.random().toString(36).slice(2, 8), pat = doc.createElementNS(NS, "pattern"), rect = doc.createElementNS(NS, "rect");
+            const side = Math.round(Math.min(w, h) / 4);
+            pat.setAttribute("id", id); pat.setAttribute("patternUnits", "userSpaceOnUse"); pat.setAttribute("width", side); pat.setAttribute("height", side);
+            img.setAttribute("width", side); img.setAttribute("height", side); img.setAttribute("preserveAspectRatio", "xMidYMid slice");
+            pat.appendChild(img);
+            const defs = doc.createElementNS(NS, "defs"); defs.appendChild(pat);
+            rect.setAttribute("width", w); rect.setAttribute("height", h); rect.setAttribute("fill", "url(#" + id + ")");
+            if (s.backgroundImageOpacity < 1) { rect.setAttribute("opacity", String(s.backgroundImageOpacity)); img.removeAttribute("opacity"); }
+            svg.insertBefore(rect, svg.firstChild); svg.insertBefore(defs, svg.firstChild);
+            return;
+        }
+        img.setAttribute("x", "0"); img.setAttribute("y", "0"); img.setAttribute("width", w); img.setAttribute("height", h);
+        img.setAttribute("preserveAspectRatio", s.backgroundImageFit === "stretch" ? "none" : s.backgroundImageFit === "contain" ? "xMidYMid meet" : "xMidYMid slice");
+        svg.insertBefore(node, svg.firstChild);
+    };
+}
+function hasBackgroundImage(s) { return s.backgroundColorMode === "image" && !!s.backgroundImage; }
+
 /* A QRCodeStyling instance for the state (with the frame when it applies).
    `override` changes engine options for this instance only, e.g. { type: "canvas" }. */
 function create(state, override) {
     const s = normalize(state);
     const opts = Object.assign(toOptions(s), override || {});
+    if (hasBackgroundImage(s)) opts.type = "svg";          // the picture is part of the SVG (toBlob draws PNG / JPEG / WebP from it)
     const qr = new QRCodeStyling(opts);
-    if (s.enableBorder && opts.type === "svg") qr.applyExtension(frameExtension(s));
+    const bgExt = hasBackgroundImage(s) ? backgroundImageExtension(s) : null, frame = s.enableBorder && opts.type === "svg" ? frameExtension(s) : null;
+    if (bgExt || frame) qr.applyExtension(function (svg, o) { if (bgExt) bgExt(svg, o); if (frame) frame(svg, o); });
     return qr;
 }
 
@@ -265,6 +307,8 @@ function mimeFor(ext) { return MIME[String(ext).toLowerCase()] || "application/o
 async function toBlob(state, extension) {
     const ext = String(extension || normalize(state).extension).toLowerCase();
     if (!MIME[ext]) throw new Error("unsupported format: " + ext);
+    const s = normalize(state);
+    if (hasBackgroundImage(s) && ext !== "svg") return rasterFromSvg(s, ext);
     const qr = create(state, { type: ext === "svg" ? "svg" : "canvas" });
     const blob = await qr.getRawData(ext);
     if (!blob) throw new Error("the browser could not create ." + ext);
@@ -274,12 +318,28 @@ async function toBlob(state, extension) {
     return out;
 }
 
+/* PNG / JPEG / WebP drawn from the SVG of the code (with its background picture) at the code's size. */
+async function rasterFromSvg(s, ext) {
+    const svg = await (await create(s, { type: "svg" }).getRawData("svg")).text();
+    const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    try {
+        const img = await new Promise(function (ok, bad) { const i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { bad(new Error("the browser could not draw the code")); }; i.src = url; });
+        const c = document.createElement("canvas"); c.width = s.width; c.height = s.height;
+        const ctx = c.getContext("2d");
+        if (ext === "jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height); }     // JPEG has no transparency
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        const out = await new Promise(function (ok) { c.toBlob(ok, MIME[ext], 0.92); });
+        if (!out || out.type !== MIME[ext]) throw new Error("the browser could not create ." + ext);
+        return out;
+    } finally { URL.revokeObjectURL(url); }
+}
+
 const QrCodeGenerator = {
-    APP, LISTS, DEFAULTS, PRESETS, normalize, applyPreset, toOptions, fromOptions, backgroundOf, withBackground, frameExtension, create, toBlob, mimeFor,
+    APP, LISTS, DEFAULTS, PRESETS, normalize, applyPreset, toOptions, fromOptions, backgroundOf, withBackground, frameExtension, backgroundImageExtension, create, toBlob, mimeFor,
     listNamedColors, namedColorTexts, findNamedColor, QRCodeStyling
 };
 export default QrCodeGenerator;
 export {
-    APP, LISTS, DEFAULTS, PRESETS, normalize, applyPreset, toOptions, fromOptions, backgroundOf, withBackground, frameExtension, create, toBlob, mimeFor,
+    APP, LISTS, DEFAULTS, PRESETS, normalize, applyPreset, toOptions, fromOptions, backgroundOf, withBackground, frameExtension, backgroundImageExtension, create, toBlob, mimeFor,
     listNamedColors, namedColorTexts, findNamedColor, QRCodeStyling
 };

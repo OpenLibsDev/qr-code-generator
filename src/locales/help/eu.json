@@ -1,0 +1,44 @@
+{
+ "sections": [
+  [
+   "Hasteko",
+   "Aurrebista eskuinean dago (mugikorrean goian) eta ezarpen bakoitzarekin aldatzen da; ezarpen-txartelak ezkerrean daude (mugikorrean behean). Idatzi testua edo esteka «QR datuak» atalean, eman estiloa kodeari hurrengo txarteletan, eta ireki «Esportatu» tresna-barran irudia deskargatzeko."
+  ],
+  [
+   "QR datuak",
+   "Testu-eremuak testu arrunta, esteka bat edo Wi‑Fi edo vCard testu prest bat onartzen ditu. Zabalerak eta altuerak irudiaren tamaina ezartzen dute pixeletan, marjinak kameren behar duten kodearen inguruko ertz hutsa. Errendatzea: SVG (bektoriala, edozein tamainatan garbia) edo Canvas (rasterra). QR forma: karratua edo zirkulua."
+  ],
+  [
+   "QR aukerak",
+   "Mota-zenbakia QR bertsioa da (1–40); 0k automatikoki aukeratzen du testuaren luzeraren arabera. Modua kodeketa da; Byte edozein testurentzat balio du. Erroreen zuzenketak (L, M, Q, H) kodearen zenbat zati estal daitekeen irakurgarri izaten jarraituz adierazten du; logotipoarekin erabili Q edo H."
+  ],
+  [
+   "Puntuak eta izkinak",
+   "Aukeratu puntuen forma, kanpoko hiru izkina-karratuena eta haien barruko puntuena. Bakoitzak bere betegarria du: kolore bat, edo bi koloreren arteko gradiente lineal edo erradial bat biraketa-angeluarekin. Kolore-eremu bakoitzak kolore-botoi bat eta ImageMagick kolore-izen baterako eremu bat ditu."
+  ],
+  [
+   "Atzealdea",
+   "Atzealdea kolore bat, gradiente bat edo gardena da (kodea edozein diseinuren gainean jartzeko; gorde PNG, WebP edo SVG formatuan). Mantendu kontraste handia: atzealde argiko puntu ilunak hobekien irakurtzen dira."
+  ],
+  [
+   "Irudia atzealdean",
+   "«Atzealdea» txartelean aukeratu «Irudia» eta fitxategi bat, edo bidali irudi bat hona beste aplikazio batetik eta markatu «Non jarri: Atzeko planoa». «Doikuntza»: Estali, Barruan sartu, Luzatu edo Mosaikoa; «Opakutasuna» argiago jartzen du. Puntuek irudia baino askoz ilunagoak izan behar dute kodea irakurtzeko."
+  ],
+  [
+   "Logotipoa erdian",
+   "Itsatsi irudi baten esteka edo kargatu fitxategi bat (kargatutako fitxategia proiektuan gordetzen da). Irudiaren tamaina logotipoak hartzen duen kode-zatia da (0,3–0,35 balio ona da), marjina haren inguruko tartea. «Ezkutatu irudiaren azpiko puntuak» aukerak logotipoaren atzeko puntuak ezabatzen ditu. «Kendu logotipoa» aukerak kentzen du."
+  ],
+  [
+   "Aurrezarpenak eta markoa",
+   "Aurrezarpen batek koloreak eta formak estilo prest batekin ordezkatzen ditu; «Berrezarri dena» aukerak ezarpen guztiak hasierara itzultzen ditu. Markoak ertz biribildu bat marrazten du kodearen inguruan bere kolore, lodiera eta biribiltzearekin; SVG errendatzearekin bakarrik dabil."
+  ],
+  [
+   "JSON aukerak",
+   "Testu-koadroak new QRCodeStyling(options) funtzioari pasatzen zaion aukera-objektua erakusten du. Kopiatu zure koderako, edo editatu eta sakatu «Aplikatu JSON»."
+  ],
+  [
+   "Esportatu, inportatu, desegin eta egunkaria",
+   "«Esportatu» atalean idatzi fitxategi-izena, aukeratu PNG, JPEG, WebP edo SVG eta sakatu «Deskargatu irudia», edo gorde ezarpen guztiak logotipoarekin proiektu gisa. «Inportatu» aukerak proiektu hori edo JSON aukera-fitxategi bat kargatzen du; gorde gabeko lana ere hor berreskuratzen da. Ctrl+Z / Ctrl+Y desegin eta berregin, Ctrl+S esportazioa irekitzen du; egunkariak ekintzak eta erroreak erakusten ditu."
+  ]
+ ]
+}

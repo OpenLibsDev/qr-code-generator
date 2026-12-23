@@ -1,0 +1,44 @@
+{
+ "sections": [
+  [
+   "Fyrstu skref",
+   "Forskoðunin er hægra megin (efst í síma) og breytist með hverri stillingu; stillingaspjöldin eru vinstra megin (neðst í síma). Sláðu inn texta eða tengil í „QR-gögn“, mótaðu kóðann í spjöldunum fyrir neðan og opnaðu svo „Flytja út“ á tækjastikunni til að sækja myndina."
+  ],
+  [
+   "QR-gögn",
+   "Textareiturinn tekur við venjulegum texta, tengli eða tilbúnum Wi‑Fi- eða vCard-texta. Breidd og hæð ákvarða stærð myndarinnar í dílum, spássían auða rammann kringum kóðann sem myndavélar þurfa. Teiknun: SVG (vigur, skýr í hvaða stærð sem er) eða Canvas (raster). Lögun QR: ferningur eða hringur."
+  ],
+  [
+   "QR-valkostir",
+   "Tegundarnúmerið er útgáfa QR-kóðans (1–40); 0 velur hana sjálfkrafa eftir lengd textans. Hamurinn er kóðunin; Byte hentar öllum texta. Villuleiðrétting (L, M, Q, H) segir hve stóran hluta kóðans má hylja án þess að hann verði ólæsilegur; með merki skaltu velja Q eða H."
+  ],
+  [
+   "Punktar og horn",
+   "Veldu lögun punktanna, hornferninganna þriggja og punktanna inni í þeim. Hvert hefur sína fyllingu: einn lit eða línulegt eða geislalaga litbrigði milli tveggja lita með snúningshorni. Hver litareitur hefur litahnapp og reit fyrir ImageMagick-litaheiti."
+  ],
+  [
+   "Bakgrunnur",
+   "Bakgrunnurinn er einn litur, litbrigði eða gegnsær (til að setja kóðann á hvaða hönnun sem er; vistaðu sem PNG, WebP eða SVG). Haltu sterkum andstæðum: dökkir punktar á ljósum bakgrunni lesast best."
+  ],
+  [
+   "Mynd í bakgrunni",
+   "Í spjaldinu „Bakgrunnur“ veljið „Mynd“ og skrá, eða sendið mynd hingað úr öðru forriti og hakið við „Hvert á það að fara: Bakgrunnur“. „Aðlögun“: Fylla, Passa inn í, Teygja eða Flísar; „Gegnsæi“ gerir hana ljósari. Punktarnir þurfa að vera greinilega dekkri en myndin svo kóðinn lesist."
+  ],
+  [
+   "Merki í miðjunni",
+   "Límdu inn myndtengil eða hlaðaðu upp skrá (upphlaðin skrá geymist í verkefninu). Myndstærð er sá hluti kóðans sem merkið tekur (0,3–0,35 er gott gildi), myndspássía bilið kringum það. „Fela punkta undir myndinni“ hreinsar punktana á bak við merkið. „Fjarlægja merki“ tekur það burt."
+  ],
+  [
+   "Forstillingar og rammi",
+   "Forstilling skiptir litum og lögun út fyrir tilbúinn stíl; „Endurstilla allt“ setur allar stillingar aftur á byrjun. Ramminn teiknar ávalan kant kringum kóðann með eigin lit, þykkt og rúnnun; hann virkar aðeins með SVG-teiknun."
+  ],
+  [
+   "JSON-valkostir",
+   "Textareiturinn sýnir valkostahlutinn sem er sendur í new QRCodeStyling(options). Afritaðu hann í eigin kóða, eða breyttu honum og ýttu á „Nota JSON“."
+  ],
+  [
+   "Útflutningur, innflutningur, afturköllun og atvikaskrá",
+   "Í „Flytja út“ slærðu inn skráarheiti, velur PNG, JPEG, WebP eða SVG og ýtir á „Sækja mynd“, eða vistar allar stillingar með merkinu sem verkefni. „Flytja inn“ hleður slíku verkefni eða JSON-valkostaskrá; þar er óvistuð vinna líka endurheimt. Ctrl+Z / Ctrl+Y afturkalla og endurtaka, Ctrl+S opnar útflutning; atvikaskráin sýnir aðgerðir og villur."
+  ]
+ ]
+}

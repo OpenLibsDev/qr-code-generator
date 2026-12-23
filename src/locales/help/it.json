@@ -1,0 +1,44 @@
+{
+ "sections": [
+  [
+   "Per iniziare",
+   "L'anteprima è a destra (in alto sul telefono) e cambia a ogni impostazione; le schede delle impostazioni sono a sinistra (in basso sul telefono). Scrivete testo o link in «Dati QR», date stile al codice nelle schede successive, poi aprite «Esporta» nella barra degli strumenti per scaricare l'immagine."
+  ],
+  [
+   "Dati QR",
+   "Il campo di testo accetta testo semplice, un link o un testo Wi‑Fi o vCard già pronto. Larghezza e altezza fissano la dimensione dell'immagine in pixel, il margine il bordo vuoto attorno al codice che serve alle fotocamere. Rendering: SVG (vettoriale, nitido a ogni dimensione) o Canvas (raster). Forma del QR: quadrato o cerchio."
+  ],
+  [
+   "Opzioni QR",
+   "Il numero di tipo è la versione del QR (1–40); 0 la sceglie automaticamente in base alla lunghezza del testo. La modalità è la codifica; Byte va bene per qualsiasi testo. La correzione degli errori (L, M, Q, H) indica quanta parte del codice può essere coperta restando leggibile; con un logo usate Q o H."
+  ],
+  [
+   "Punti e angoli",
+   "Scegliete la forma dei punti, dei tre quadrati esterni negli angoli e dei punti al loro interno. Ognuno ha il proprio riempimento: un colore oppure una sfumatura lineare o radiale tra due colori con un angolo di rotazione. Ogni campo colore ha un pulsante colore e un campo per un nome di colore ImageMagick."
+  ],
+  [
+   "Sfondo",
+   "Lo sfondo è un colore, una sfumatura o trasparente (per posare il codice su qualsiasi grafica; salvatelo in PNG, WebP o SVG). Mantenete un contrasto forte: punti scuri su sfondo chiaro si leggono meglio."
+  ],
+  [
+   "Immagine di sfondo",
+   "Nella scheda «Sfondo» scegliete «Immagine» e un file, oppure inviate qui un’immagine da un’altra app e spuntate «Dove inserirlo: Sfondo». «Adattamento»: Copri, Contieni, Allunga o Affianca; «Opacità» la rende più chiara. I punti devono restare ben più scuri dell’immagine perché il codice si legga."
+  ],
+  [
+   "Logo al centro",
+   "Incollate il link di un'immagine o caricate un file (un file caricato resta nel progetto). La dimensione dell'immagine è la parte del codice occupata dal logo (0,3–0,35 è un buon valore), il margine lo spazio attorno. «Nascondi i punti sotto l'immagine» cancella i punti dietro il logo. «Rimuovi logo» lo toglie."
+  ],
+  [
+   "Preimpostazioni e cornice",
+   "Una preimpostazione sostituisce colori e forme con uno stile pronto; «Ripristina tutto» riporta ogni impostazione all'inizio. La cornice disegna un bordo arrotondato attorno al codice con colore, spessore e arrotondamento propri; funziona solo con il rendering SVG."
+  ],
+  [
+   "Opzioni JSON",
+   "La casella di testo mostra l'oggetto di opzioni passato a new QRCodeStyling(options). Copiatelo per il vostro codice, oppure modificatelo e premete «Applica JSON»."
+  ],
+  [
+   "Esportazione, importazione, annulla e registro",
+   "In «Esporta» inserite un nome di file, scegliete PNG, JPEG, WebP o SVG e premete «Scarica immagine», oppure salvate tutte le impostazioni con il logo come progetto. «Importa» carica un tale progetto o un file di opzioni JSON; da lì si ripristina anche il lavoro non salvato. Ctrl+Z / Ctrl+Y annullano e ripetono, Ctrl+S apre l'esportazione; il registro elenca azioni ed errori."
+  ]
+ ]
+}

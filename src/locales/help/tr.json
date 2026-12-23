@@ -1,0 +1,44 @@
+{
+ "sections": [
+  [
+   "Başlarken",
+   "Önizleme sağda (telefonda üstte) ve her ayarla değişir; ayar kartları solda (telefonda altta). Metninizi veya bağlantınızı “QR verileri” bölümüne yazın, sonraki kartlarda kodu biçimlendirin, ardından resmi indirmek için araç çubuğundaki “Dışa aktar”ı açın."
+  ],
+  [
+   "QR verileri",
+   "Metin alanı düz metin, bağlantı ya da hazır Wi‑Fi veya vCard metni alır. Genişlik ve yükseklik resim boyutunu piksel olarak, kenar boşluğu ise kameraların ihtiyaç duyduğu kodun çevresindeki boş alanı belirler. İşleme: SVG (vektör, her boyutta net) veya Canvas (raster). QR biçimi: kare veya daire."
+  ],
+  [
+   "QR seçenekleri",
+   "Tür numarası QR sürümüdür (1–40); 0 bunu metnin uzunluğuna göre otomatik seçer. Kip kodlamadır; Byte her metin için uygundur. Hata düzeltme (L, M, Q, H) kodun ne kadarının kapatılıp yine okunabileceğini belirler; logo varsa Q veya H seçin."
+  ],
+  [
+   "Noktalar ve köşeler",
+   "Noktaların, üç dış köşe karesinin ve içlerindeki noktaların biçimini seçin. Her birinin kendi dolgusu vardır: tek renk ya da iki renk arasında dönüş açılı doğrusal veya dairesel geçiş. Her renk alanında bir renk düğmesi ve ImageMagick renk adı için bir alan bulunur."
+  ],
+  [
+   "Arka plan",
+   "Arka plan tek renk, geçiş veya şeffaftır (kodu herhangi bir tasarımın üzerine koymak için; PNG, WebP veya SVG olarak kaydedin). Güçlü kontrast koruyun: açık arka plan üzerindeki koyu noktalar en iyi okunur."
+  ],
+  [
+   "Arka planda resim",
+   "“Arka plan” kartında “Resim” seçin ve bir dosya belirleyin ya da başka bir uygulamadan buraya resim gönderip “Nereye konsun: Arka plan” işaretleyin. “Sığdırma”: Kapla, İçine sığdır, Uzat veya Döşe; “Saydamlık” resmi açar. Kodun okunması için noktalar resimden belirgin biçimde koyu kalmalıdır."
+  ],
+  [
+   "Ortada logo",
+   "Bir resim bağlantısı yapıştırın veya dosya yükleyin (yüklenen dosya projenin içinde saklanır). Resim boyutu logonun kaplayacağı kod oranıdır (0,3–0,35 iyi bir değerdir), resim boşluğu çevresindeki aralıktır. “Resmin altındaki noktaları gizle” logonun arkasındaki noktaları siler. “Logoyu kaldır” logoyu kaldırır."
+  ],
+  [
+   "Hazır ayarlar ve çerçeve",
+   "Hazır ayar renkleri ve biçimleri hazır bir stille değiştirir; “Tümünü sıfırla” bütün ayarları başa döndürür. Çerçeve, kodun çevresine kendi rengi, kalınlığı ve yuvarlaklığıyla yuvarlatılmış bir kenar çizer; yalnızca SVG işlemeyle çalışır."
+  ],
+  [
+   "JSON seçenekleri",
+   "Metin kutusu new QRCodeStyling(options) çağrısına verilen seçenek nesnesini gösterir. Kendi kodunuz için kopyalayın ya da düzenleyip “JSON'u uygula”ya basın."
+  ],
+  [
+   "Dışa aktarma, içe aktarma, geri alma ve günlük",
+   "“Dışa aktar”da bir dosya adı girin, PNG, JPEG, WebP veya SVG seçin ve “Resmi indir”e basın ya da tüm ayarları logoyla birlikte proje olarak kaydedin. “İçe aktar” böyle bir projeyi veya JSON seçenek dosyasını yükler; kaydedilmemiş çalışma da oradan geri getirilir. Ctrl+Z / Ctrl+Y geri alır ve yineler, Ctrl+S dışa aktarmayı açar; günlük eylemleri ve hataları listeler."
+  ]
+ ]
+}

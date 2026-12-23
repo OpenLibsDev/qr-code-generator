@@ -1,0 +1,44 @@
+{
+ "sections": [
+  [
+   "Primeiros passos",
+   "A pré-visualização está à direita (em cima no telemóvel) e muda a cada definição; os cartões de definições estão à esquerda (em baixo no telemóvel). Escreva o texto ou a ligação em «Dados QR», dê estilo ao código nos cartões seguintes e abra «Exportar» na barra de ferramentas para descarregar a imagem."
+  ],
+  [
+   "Dados QR",
+   "O campo de texto aceita texto simples, uma ligação ou texto de Wi‑Fi ou vCard já pronto. A largura e a altura definem o tamanho da imagem em píxeis, a margem a borda vazia à volta do código de que as câmaras precisam. Renderização: SVG (vetorial, nítido em qualquer tamanho) ou Canvas (raster). Forma do QR: quadrado ou círculo."
+  ],
+  [
+   "Opções QR",
+   "O número de tipo é a versão do QR (1–40); 0 escolhe-a automaticamente conforme o comprimento do texto. O modo é a codificação; Byte serve para qualquer texto. A correção de erros (L, M, Q, H) indica que parte do código pode ser tapada continuando legível; com logótipo use Q ou H."
+  ],
+  [
+   "Pontos e cantos",
+   "Escolha a forma dos pontos, dos três quadrados exteriores dos cantos e dos pontos dentro deles. Cada um tem o seu preenchimento: uma cor ou um gradiente linear ou radial entre duas cores com ângulo de rotação. Cada campo de cor tem um botão de cor e um campo para um nome de cor do ImageMagick."
+  ],
+  [
+   "Fundo",
+   "O fundo é uma cor, um gradiente ou transparente (para colocar o código sobre qualquer design; guarde-o em PNG, WebP ou SVG). Mantenha um contraste forte: pontos escuros sobre fundo claro leem-se melhor."
+  ],
+  [
+   "Imagem de fundo",
+   "No cartão «Fundo» escolha «Imagem» e um ficheiro, ou envie uma imagem para aqui a partir de outra aplicação e marque «Onde colocar: Fundo». «Ajuste»: Cobrir, Caber dentro, Esticar ou Mosaico; «Opacidade» torna-a mais clara. Os pontos devem ficar bem mais escuros do que a imagem para o código ser lido."
+  ],
+  [
+   "Logótipo no centro",
+   "Cole a ligação de uma imagem ou carregue um ficheiro (um ficheiro carregado fica guardado no projeto). O tamanho da imagem é a parte do código ocupada pelo logótipo (0,3–0,35 é um bom valor), a margem o espaço à volta. «Ocultar pontos sob a imagem» apaga os pontos atrás do logótipo. «Remover logótipo» retira-o."
+  ],
+  [
+   "Predefinições e moldura",
+   "Uma predefinição substitui cores e formas por um estilo pronto; «Repor tudo» devolve cada definição ao início. A moldura desenha um contorno arredondado à volta do código com cor, espessura e arredondamento próprios; só funciona com a renderização SVG."
+  ],
+  [
+   "Opções JSON",
+   "A caixa de texto mostra o objeto de opções passado a new QRCodeStyling(options). Copie-o para o seu código, ou edite-o e prima «Aplicar JSON»."
+  ],
+  [
+   "Exportar, importar, anular e registo",
+   "Em «Exportar» escreva um nome de ficheiro, escolha PNG, JPEG, WebP ou SVG e prima «Descarregar imagem», ou guarde todas as definições com o logótipo como projeto. «Importar» carrega esse projeto ou um ficheiro JSON de opções; aí também se recupera o trabalho não guardado. Ctrl+Z / Ctrl+Y anulam e refazem, Ctrl+S abre a exportação; o registo mostra ações e erros."
+  ]
+ ]
+}

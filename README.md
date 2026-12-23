@@ -1,10 +1,15 @@
-# QrCodeGenerator
+# QR code generator
 
 **Styled QR codes: dot and corner shapes, colors and gradients, a logo in the middle, frames with a caption. Export to PNG, JPEG, WebP and SVG. Built on qr-code-styling.**
 
-[Live demo](https://openlibs.dev/en/app/qr-code-generator/) · [Documentation](https://openlibs.dev/en/lib/qr-code-generator/) · [npm](https://www.npmjs.com/package/@openlibsdev/qr-code-generator) · [All packages of @openlibsdev](https://www.npmjs.com/org/openlibsdev) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
+[Live app](https://openlibs.dev/en/app/qr-code-generator/) · [Documentation](https://openlibs.dev/en/lib/qr-code-generator/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/qr-code-generator) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
 
-An ES module without a UI, the engine of the free [QR code generator app](https://openlibs.dev/en/app/qr-code-generator/) on OpenLibs. It runs in the browser; files are processed locally and are not uploaded anywhere. The library has no interface texts, so the language of your UI is up to you.
+`@openlibsdev/qr-code-generator` is the code of the free [QR code generator](https://openlibs.dev/en/app/qr-code-generator/) app on OpenLibs, in two parts:
+
+- **the library** — `import QrCodeGenerator from "@openlibsdev/qr-code-generator"`: an ES module with no interface and no texts, for your own UI;
+- **the app** — `import { init } from "@openlibsdev/qr-code-generator/ui"`: the same app as on openlibs.dev, with its HTML template, styles, texts in 29 languages and a light and a dark theme, built on [App-Kit](https://github.com/OpenLibsDev/app-kit).
+
+It runs in the browser: files are processed on the device and are not uploaded anywhere. Free, no sign-up.
 
 ## Install
 
@@ -12,35 +17,15 @@ An ES module without a UI, the engine of the free [QR code generator app](https:
 npm install @openlibsdev/qr-code-generator
 ```
 
-```js
-import QrCodeGenerator from "@openlibsdev/qr-code-generator";
+The app also needs `@openlibsdev/app-kit` and `bootstrap`:
+
+```sh
+npm install @openlibsdev/app-kit bootstrap
 ```
 
-Or straight in a page, without a build step (jsDelivr resolves the dependencies):
+Or install nothing: the import maps below load everything from jsDelivr.
 
-```html
-<script type="module">
-  import QrCodeGenerator from "https://cdn.jsdelivr.net/npm/@openlibsdev/qr-code-generator@1.0.1/+esm";
-</script>
-```
-
-### Files loaded at run time
-
-The library loads some files only when they are needed (`@imagemagick/magick-wasm/magick.wasm`, `google-fonts/`, `dejavu-fonts/`). It finds them through the page's import map, so add these entries (or point them at your own copies):
-
-```html
-<script type="importmap">
-{
-  "imports": {
-    "@imagemagick/magick-wasm/magick.wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/magick.wasm",
-    "google-fonts/": "https://fonts.googleapis.com/",
-    "dejavu-fonts/": "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/"
-  }
-}
-</script>
-```
-
-## Usage
+## The library
 
 ```js
 import QrCodeGenerator from "@openlibsdev/qr-code-generator";
@@ -51,48 +36,176 @@ qr.append(document.body);
 const blob = await QrCodeGenerator.toBlob(state, "svg");
 ```
 
-## API
+Without a build step:
 
-- `QrCodeGenerator.normalize(input)` — Makes full settings from a partial object.
-- `QrCodeGenerator.create(state, override)` — Creates a QR code (a QRCodeStyling instance) from the settings; show it with append(element).
-- `QrCodeGenerator.toBlob(state, extension)` — QR code as a file: png, jpeg, webp or svg.
-- `QrCodeGenerator.toOptions(state)` — Settings → the options object of qr-code-styling.
-- `QrCodeGenerator.fromOptions(o)` — Options object of qr-code-styling → settings.
-- `QrCodeGenerator.applyPreset(state, name)` — Applies a ready style.
-- `QrCodeGenerator.backgroundOf(state)` — The code’s background as a ImageForge.Background description: none, a color or a gradient.
-- `QrCodeGenerator.withBackground(state, bg)` — Settings with the given background (a ImageForge.Background description: none, a color or a gradient).
-- `QrCodeGenerator.PRESETS` — Ready styles.
+```html
+<script type="module">
+  import QrCodeGenerator from "https://cdn.jsdelivr.net/npm/@openlibsdev/qr-code-generator@1.1.0/+esm";
+</script>
+```
+
+### Files loaded at run time
+
+Some files are loaded only when they are needed (`@imagemagick/magick-wasm`, `@imagemagick/magick-wasm/magick.wasm`, `dejavu-fonts/`, `google-fonts/`, `imagetracerjs`, `jspdf`). The library finds them through the page's import map, so add these entries (or point them at your own copies):
+
+```html
+<script type="importmap">
+{
+  "imports": {
+    "@imagemagick/magick-wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/index.js",
+    "@imagemagick/magick-wasm/magick.wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/magick.wasm",
+    "dejavu-fonts/": "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/",
+    "google-fonts/": "https://fonts.googleapis.com/",
+    "imagetracerjs": "https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/+esm",
+    "jspdf": "https://cdn.jsdelivr.net/npm/jspdf@4.2.1/+esm"
+  }
+}
+</script>
+```
+
+### API
+
+- `QrCodeGenerator.APP` — Name, version and release date of the library: {name, version, created}.
 - `QrCodeGenerator.DEFAULTS` — Default settings.
 - `QrCodeGenerator.LISTS` — Allowed values: dot and corner shapes, error correction levels and others.
-- `QrCodeGenerator.APP` — Name, version and release date of the library: {name, version, created}.
+- `QrCodeGenerator.PRESETS` — Ready styles.
 - `QrCodeGenerator.QRCodeStyling` — The qr-code-styling class itself, for features not covered by this library.
+- `QrCodeGenerator.applyPreset(state, name)` — Applies a ready style.
+- `QrCodeGenerator.backgroundImageExtension(state)` — The background picture (backgroundImage, backgroundImageFit, backgroundImageOpacity) as a qr-code-styling extension for an SVG code; create() and toBlob() add it themselves.
+- `QrCodeGenerator.backgroundOf(state)` — The code’s background as an ImageForge.Background description: none, a color, a gradient or a picture.
+- `QrCodeGenerator.create(state, override)` — Creates a QR code (a QRCodeStyling instance) from the settings; show it with append(element).
 - `QrCodeGenerator.findNamedColor(text, lang)` — Finds a named color by its name in the given language ("dark blue" → #00008b).
 - `QrCodeGenerator.frameExtension(state)` — The frame with a caption around an SVG code, as a qr-code-styling extension (pass it to applyExtension).
+- `QrCodeGenerator.fromOptions(o)` — Options object of qr-code-styling → settings.
 - `QrCodeGenerator.listNamedColors(lang)` — Lists the named colors with their names in the given language.
 - `QrCodeGenerator.mimeFor(ext)` — MIME type of a file extension (png, jpeg, webp, svg).
 - `QrCodeGenerator.namedColorTexts(lang)` — Labels of the color field in the given language (the texts of the color picker), English for a missing language.
-
+- `QrCodeGenerator.normalize(input)` — Makes full settings from a partial object.
+- `QrCodeGenerator.toBlob(state, extension)` — QR code as a file: png, jpeg, webp or svg.
+- `QrCodeGenerator.toOptions(state)` — Settings → the options object of qr-code-styling.
+- `QrCodeGenerator.withBackground(state, bg)` — Settings with the given background (an ImageForge.Background description: none, a color, a gradient or a picture).
 
 The full reference, in 29 languages: https://openlibs.dev/en/lib/qr-code-generator/ · TypeScript types: `index.d.ts`.
 
+## The app
+
+The whole app in a page of yours: Bootstrap 5.3 for the look, an import map for the modules, an element where the app goes.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR code generator</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "@openlibsdev/qr-code-generator": "https://cdn.jsdelivr.net/npm/@openlibsdev/qr-code-generator@1.1.0/src/qr-code-generator.js",
+      "@openlibsdev/qr-code-generator/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/qr-code-generator@1.1.0/src/qr-code-generator_ui.js",
+      "@openlibsdev/qr-code-generator/": "https://cdn.jsdelivr.net/npm/@openlibsdev/qr-code-generator@1.1.0/",
+      "@openlibsdev/image-forge": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/src/image-forge.js",
+      "@openlibsdev/image-forge/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/src/image-forge_ui.js",
+      "@openlibsdev/image-forge/": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/",
+      "@openlibsdev/app-kit": "https://cdn.jsdelivr.net/npm/@openlibsdev/app-kit@1.0.0/src/app-kit/app-kit.js",
+      "@openlibsdev/app-kit/shared/": "https://cdn.jsdelivr.net/npm/@openlibsdev/app-kit@1.0.0/src/shared/",
+      "@openlibsdev/font-forge": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/src/font-forge.js",
+      "@openlibsdev/font-forge/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/src/font-forge_ui.js",
+      "@openlibsdev/font-forge/": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/",
+      "@imagemagick/magick-wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/index.js",
+      "@imagemagick/magick-wasm/magick.wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/magick.wasm",
+      "@popperjs/core": "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/+esm",
+      "@simonwep/pickr": "https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.10.2/dist/pickr.min.mjs",
+      "@simonwep/pickr/dist/themes/classic.min.css": "https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.10.2/dist/themes/classic.min.css",
+      "bootstrap": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.esm.min.js",
+      "dejavu-fonts/": "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/",
+      "google-fonts/": "https://fonts.googleapis.com/",
+      "harfbuzzjs": "https://cdn.jsdelivr.net/npm/harfbuzzjs@1.6.4/dist/index.mjs",
+      "imagetracerjs": "https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/+esm",
+      "jspdf": "https://cdn.jsdelivr.net/npm/jspdf@4.2.1/+esm",
+      "qr-code-styling": "https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/+esm"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="container py-3">
+    <div data-ol-mount></div>
+  </main>
+  <script type="module">
+    import { init } from "@openlibsdev/qr-code-generator/ui";
+    const app = await init({ lang: "en" });
+  </script>
+</body>
+</html>
+```
+
+`init(options)` builds the app and resolves with it (`App` in `ui.d.ts`):
+
+- `lang` — the language of its texts, one of the 29 below; `"en"` by default;
+- `mount` — where it goes: an element or a CSS selector; by default the element with `data-ol-mount`, else the end of `<body>`;
+- `template` — the address of your own template (see below).
+
+The running app: `app.setLang("de")`, `app.log("ok", "Done")`, `app.project()` (the project as an object), `app.exportProject()`, `app.openProject(data)`, `app.t(key)` …
+
+### Language and theme
+
+The texts come in 29 languages: `ar`, `bo`, `ca`, `cs`, `de`, `en`, `es`, `eu`, `fa`, `fr`, `he`, `hi`, `hr`, `hu`, `id`, `is`, `it`, `ja`, `ko`, `pl`, `pt`, `pt-BR`, `ro`, `ru`, `sq`, `tr`, `uk`, `zh-Hans`, `zh-Hant`. Switch without a reload with `app.setLang(code)` or with the event the OpenLibs apps listen to:
+
+```js
+document.dispatchEvent(new CustomEvent("app:lang", { detail: { code: "de" } }));
+```
+
+The app sets `<html lang dir>`: Arabic, Hebrew and Persian go right to left.
+
+The light or dark look is Bootstrap's `data-bs-theme` on `<html>`. After you switch it, tell the app, so that what it draws itself (canvases, previews) follows:
+
+```js
+document.documentElement.setAttribute("data-bs-theme", "dark");
+document.dispatchEvent(new CustomEvent("app:theme", { detail: { mode: "dark", dark: true } }));
+```
+
+### The template
+
+The app's markup is `src/qr-code-generator_tpl.html`: blocks (`<template data-block="name">`) that go into App-Kit's frame — the title bar, the toolbar, the "Settings" and "Result" cards, the windows. Its texts are keys (`data-i18n="key"`), filled from `src/locales/<lang>.json`.
+
+- **One block of your own**: put `<template data-block="name">…</template>` into your page; the app takes it instead of its own.
+- **A template of your own**: copy `src/qr-code-generator_tpl.html`, change it, and pass its address: `init({ template: "/my/qr-code-generator_tpl.html" })`.
+- **Only some blocks**: a template that builds on this one gives only the blocks it changes: `<template data-extends="@openlibsdev/qr-code-generator/src/qr-code-generator_tpl.html"></template>` and then its blocks (the address is found through the import map).
+
+Keep the `id` and `data-*` attributes the code uses; the classes and the layout are yours. The common styles are `src/shared/layout.css` of App-Kit (linked by the app when the page does not), its own are in `src/qr-code-generator.css`.
+
+### Demo
+
+`demo/index.html` is a page with the app, a light / dark switch and a language menu. Serve the package folder and open it:
+
+```sh
+npx serve .
+# then http://localhost:3000/demo/
+```
+
+It loads the package's own files from `../src/` and the rest from jsDelivr.
 
 ## Dependencies
 
 | Package | Version | License |
 |---|---|---|
+| [@imagemagick/magick-wasm](https://github.com/dlemstra/magick-wasm) | 0.0.35 | Apache-2.0 |
+| [@popperjs/core](https://github.com/floating-ui/floating-ui) | 2.11.8 | MIT |
+| [@simonwep/pickr](https://github.com/simonwep/pickr#readme) | 1.10.2 | MIT |
+| [bootstrap](https://getbootstrap.com/) | 5.3.9 | MIT |
+| [bootstrap-icons](https://icons.getbootstrap.com/) | 1.11.3 | MIT |
+| [dejavu-fonts-ttf](https://dejavu-fonts.github.io/) | 2.37.3 | Bitstream-Vera |
+| [Google Fonts](https://fonts.google.com/) |  | OFL-1.1 (each font its own) |
+| [harfbuzzjs](https://www.npmjs.com/package/harfbuzzjs) |  | ? |
+| [imagetracerjs](https://github.com/jankovicsandras/imagetracerjs#readme) | 1.2.6 | Unlicense |
+| [jspdf](https://github.com/parallax/jsPDF) | 4.2.1 | MIT |
+| [qr-code-styling](https://qr-code-styling.com) | 1.9.2 | MIT |
 
-| `@openlibsdev/image-forge` | `^1.0.0` | MIT |
-| `qr-code-styling` | `^1.9.2` | MIT |
-
-
-Every third-party component and its license: https://openlibs.dev/en/licenses/
-
-
-## Browser support
-
-Current Chrome, Edge, Firefox and Safari (desktop and mobile). The library is an ES module and needs a browser or a bundler that resolves bare imports.
-
+Each is loaded from its own address (jsDelivr, esm.sh, unpkg or the import map you give); this package holds none of their files.
 
 ## License
 
-MIT © OpenLibsDev. Third-party dependencies keep their own licenses (listed above).
+MIT © 2026 OpenLibs team · [openlibs.dev](https://openlibs.dev)

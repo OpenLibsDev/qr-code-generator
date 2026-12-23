@@ -1,0 +1,7 @@
+/* qr-code-generator — only what Bootstrap has no class for. */
+/* The checkerboard behind the code shows a transparent background. */
+.qr-stage {
+  min-height: 360px;
+  background: repeating-conic-gradient(var(--bs-secondary-bg) 0 25%, var(--bs-body-bg) 0 50%) 50% / 24px 24px;
+}
+.qr-stage > svg, .qr-stage > canvas { max-width: 100%; height: auto; }

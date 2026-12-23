@@ -1,9 +1,10 @@
-// Type definitions for @openlibsdev/qr-code-generator 1.0.1
-// Generated from the library's own exports by tools/build_repos.py. Documentation: https://openlibs.dev/en/lib/qr-code-generator/
+// Type definitions for @openlibsdev/qr-code-generator 1.1.0: the library (src/qr-code-generator.js).
+// Made from the library's own exports. Documentation: https://openlibs.dev/en/lib/qr-code-generator/
+
 /** Styled QR codes: dot and corner shapes, colors and gradients, a logo in the middle, frames with a caption. Export to PNG, JPEG, WebP and SVG. Built on qr-code-styling. */
 declare const QrCodeGenerator: {
   /** Name, version and release date of the library: {name, version, created}. */
-  readonly APP: Record<string, any>;
+  readonly APP: { readonly name: string; readonly version: string; readonly created?: string; readonly [key: string]: any };
   /** Default settings. */
   readonly DEFAULTS: Record<string, any>;
   /** Allowed values: dot and corner shapes, error correction levels and others. */
@@ -14,7 +15,9 @@ declare const QrCodeGenerator: {
   readonly QRCodeStyling: new (...args: any[]) => any;
   /** Applies a ready style. */
   readonly applyPreset: (state?: any, name?: any) => any;
-  /** The code’s background as a ImageForge.Background description: none, a color or a gradient. */
+  /** The background picture (backgroundImage, backgroundImageFit, backgroundImageOpacity) as a qr-code-styling extension for an SVG code; create() and toBlob() add it themselves. */
+  readonly backgroundImageExtension: (state?: any) => any;
+  /** The code’s background as an ImageForge.Background description: none, a color, a gradient or a picture. */
   readonly backgroundOf: (state?: any) => any;
   /** Creates a QR code (a QRCodeStyling instance) from the settings; show it with append(element). */
   readonly create: (state?: any, override?: any) => any;
@@ -36,7 +39,7 @@ declare const QrCodeGenerator: {
   readonly toBlob: (state?: any, extension?: any) => Promise<any>;
   /** Settings → the options object of qr-code-styling. */
   readonly toOptions: (state?: any) => any;
-  /** Settings with the given background (a ImageForge.Background description: none, a color or a gradient). */
+  /** Settings with the given background (an ImageForge.Background description: none, a color, a gradient or a picture). */
   readonly withBackground: (state?: any, bg?: any) => any;
 };
 export default QrCodeGenerator;
@@ -47,6 +50,7 @@ export declare const LISTS: typeof QrCodeGenerator["LISTS"];
 export declare const PRESETS: typeof QrCodeGenerator["PRESETS"];
 export declare const QRCodeStyling: typeof QrCodeGenerator["QRCodeStyling"];
 export declare const applyPreset: typeof QrCodeGenerator["applyPreset"];
+export declare const backgroundImageExtension: typeof QrCodeGenerator["backgroundImageExtension"];
 export declare const backgroundOf: typeof QrCodeGenerator["backgroundOf"];
 export declare const create: typeof QrCodeGenerator["create"];
 export declare const findNamedColor: typeof QrCodeGenerator["findNamedColor"];

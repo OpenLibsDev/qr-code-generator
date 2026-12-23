@@ -1,0 +1,44 @@
+{
+ "sections": [
+  [
+   "Prvi koraci",
+   "Pregled je desno (na mobitelu gore) i mijenja se sa svakom postavkom; kartice postavki su lijevo (na mobitelu dolje). Upišite tekst ili poveznicu u „QR podaci“, oblikujte kod u sljedećim karticama, a zatim otvorite „Izvoz“ na alatnoj traci i preuzmite sliku."
+  ],
+  [
+   "QR podaci",
+   "Tekstno polje prima običan tekst, poveznicu ili gotov tekst za Wi‑Fi ili vCard. Širina i visina određuju veličinu slike u pikselima, margina prazan rub oko koda koji trebaju kamere. Iscrtavanje: SVG (vektor, oštar u svakoj veličini) ili Canvas (raster). Oblik QR-a: kvadrat ili krug."
+  ],
+  [
+   "QR opcije",
+   "Broj tipa je verzija QR-a (1–40); 0 je bira automatski prema duljini teksta. Način je kodiranje; Byte odgovara svakom tekstu. Ispravljanje pogrešaka (L, M, Q, H) određuje koliki dio koda smije biti prekriven, a da ostane čitljiv; s logotipom odaberite Q ili H."
+  ],
+  [
+   "Točke i kutovi",
+   "Odaberite oblik točaka, triju vanjskih kutnih kvadrata i točaka u njima. Svaki ima vlastitu ispunu: jednu boju ili linearni ili radijalni prijelaz između dviju boja s kutom zakretanja. Svako polje boje ima gumb za boju i polje za naziv boje ImageMagick."
+  ],
+  [
+   "Pozadina",
+   "Pozadina je jedna boja, prijelaz ili prozirna (da kod stavite na bilo koji dizajn; spremite ga kao PNG, WebP ili SVG). Zadržite jak kontrast: tamne točke na svijetloj pozadini najbolje se čitaju."
+  ],
+  [
+   "Slika u pozadini",
+   "U kartici „Pozadina” odaberite „Slika” i datoteku ili pošaljite sliku ovamo iz druge aplikacije i označite „Kamo umetnuti: Pozadina”. „Prilagodba”: Prekrij, Uklopi unutra, Rastegni ili Popločaj; „Prozirnost” je posvjetljuje. Točkice moraju ostati vidljivo tamnije od slike da bi se kod mogao očitati."
+  ],
+  [
+   "Logotip u sredini",
+   "Zalijepite poveznicu na sliku ili učitajte datoteku (učitana datoteka čuva se u projektu). Veličina slike je dio koda koji logotip zauzima (dobra vrijednost je 0,3–0,35), margina slike razmak oko njega. „Sakrij točke ispod slike“ briše točke iza logotipa. „Ukloni logotip“ ga uklanja."
+  ],
+  [
+   "Predlošci i okvir",
+   "Predložak zamjenjuje boje i oblike gotovim stilom; „Vrati sve“ vraća sve postavke na početak. Okvir crta zaobljeni rub oko koda s vlastitom bojom, debljinom i zaobljenjem; radi samo uz SVG iscrtavanje."
+  ],
+  [
+   "JSON opcije",
+   "Tekstni okvir prikazuje objekt opcija koji se predaje u new QRCodeStyling(options). Kopirajte ga za svoj kod ili ga uredite i pritisnite „Primijeni JSON“."
+  ],
+  [
+   "Izvoz, uvoz, poništavanje i dnevnik",
+   "U „Izvozu“ upišite naziv datoteke, odaberite PNG, JPEG, WebP ili SVG i pritisnite „Preuzmi sliku“ ili spremite sve postavke s logotipom kao projekt. „Uvoz“ učitava takav projekt ili JSON datoteku s opcijama; ondje se vraća i nespremljeni rad. Ctrl+Z / Ctrl+Y poništavaju i ponavljaju, Ctrl+S otvara izvoz; dnevnik prikazuje radnje i pogreške."
+  ]
+ ]
+}

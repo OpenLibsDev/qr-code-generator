@@ -1,0 +1,280 @@
+<!--
+  qr-code-generator_tpl.html — the template of the QR code generator: its blocks in App-Kit's frame
+  (app-kit/app-kit_tpl.html: the title bar, toolbar, heading, the "Settings" and "Result" cards, the windows).
+  qr-code-generator_ui.js puts it into the page; on the site the server renders the same markup (_inc/tpl.php).
+  Every setting is a field with data-key="<state key>" (QrCodeGenerator.DEFAULTS); texts: data-i18n keys of
+  locales/<lang>.json. A block of the same name in the page (qr-code-generator.html) replaces the block here.
+-->
+<template data-block="result">
+  <div id="qr" class="qr-stage rounded d-flex justify-content-center align-items-center p-3 overflow-auto"></div>
+  <div id="qrStatus" class="small text-danger mt-2 d-none" role="alert"></div>
+</template>
+
+<template data-block="settings">
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-input-cursor-text" aria-hidden="true"></i><span data-i18n="cardData">QR data</span></summary>
+    <div class="ol-sec-body">
+      <div class="row g-2">
+        <div class="col-12">
+          <label class="form-label small mb-1" for="data" data-i18n="lblData">Text / link / Wi‑Fi / vCard</label>
+          <textarea id="data" data-key="data" rows="2" class="form-control form-control-sm"></textarea>
+        </div>
+        <div class="col-12 col-sm-4">
+          <label class="form-label small mb-1" for="width" data-i18n="lblWidth">Width</label>
+          <input id="width" data-key="width" type="number" min="120" max="1200" step="10" class="form-control form-control-sm">
+        </div>
+        <div class="col-12 col-sm-4">
+          <label class="form-label small mb-1" for="height" data-i18n="lblHeight">Height</label>
+          <input id="height" data-key="height" type="number" min="120" max="1200" step="10" class="form-control form-control-sm">
+        </div>
+        <div class="col-12 col-sm-4">
+          <label class="form-label small mb-1" for="margin" data-i18n="lblMargin">Margin</label>
+          <input id="margin" data-key="margin" type="number" min="0" max="80" step="1" class="form-control form-control-sm">
+        </div>
+        <div class="col-12 col-sm-4">
+          <label class="form-label small mb-1" for="type" data-i18n="lblType">Render</label>
+          <select id="type" data-key="type" class="form-select form-select-sm"><option value="svg">SVG</option><option value="canvas">Canvas</option></select>
+        </div>
+        <div class="col-12 col-sm-4">
+          <label class="form-label small mb-1" for="shape" data-i18n="lblShape">QR shape</label>
+          <select id="shape" data-key="shape" class="form-select form-select-sm"><option value="square" data-i18n="optShapeSquare">square</option><option value="circle" data-i18n="optCircle">circle</option></select>
+        </div>
+        <div class="col-12 col-sm-4">
+          <label class="form-label small mb-1" for="roundSize" data-i18n="lblRoundSize">Round dot size</label>
+          <select id="roundSize" data-key="roundSize" class="form-select form-select-sm"><option value="true" data-i18n="optYes">yes</option><option value="false" data-i18n="optNo">no</option></select>
+        </div>
+      </div>
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-qr-code" aria-hidden="true"></i><span data-i18n="cardQr">QR options</span></summary>
+    <div class="ol-sec-body">
+      <div class="row g-2">
+        <div class="col-12 col-sm-4">
+          <label class="form-label small mb-1" for="typeNumber" data-i18n="lblTypeNumber">Type number</label>
+          <input id="typeNumber" data-key="typeNumber" type="number" min="0" max="40" step="1" class="form-control form-control-sm">
+        </div>
+        <div class="col-12 col-sm-4">
+          <label class="form-label small mb-1" for="mode" data-i18n="lblMode">Mode</label>
+          <select id="mode" data-key="mode" class="form-select form-select-sm"><option value="Byte" data-i18n="optByte">bytes (any text)</option><option value="Numeric" data-i18n="optNumeric">digits only</option><option value="Alphanumeric" data-i18n="optAlnum">digits and capital letters</option><option value="Kanji" data-i18n="optKanji">kanji</option></select>
+        </div>
+        <div class="col-12 col-sm-4">
+          <label class="form-label small mb-1" for="errorCorrectionLevel" data-i18n="lblEcl">Error correction</label>
+          <select id="errorCorrectionLevel" data-key="errorCorrectionLevel" class="form-select form-select-sm"><option value="L">L</option><option value="M">M</option><option value="Q">Q</option><option value="H">H</option></select>
+        </div>
+      </div>
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i><span data-i18n="cardDots">Dots</span></summary>
+    <div class="ol-sec-body">
+      <div class="row g-2">
+        <div class="col-12 col-sm-6">
+          <label class="form-label small mb-1" for="dotsType" data-i18n="lblStyle">Style</label>
+          <select id="dotsType" data-key="dotsType" class="form-select form-select-sm"><option value="rounded" data-i18n="optRounded">rounded</option><option value="dots" data-i18n="optDots">dots</option><option value="classy" data-i18n="optClassy">classy</option><option value="classy-rounded" data-i18n="optClassyRounded">classy rounded</option><option value="square" data-i18n="optSquare">square</option><option value="extra-rounded" data-i18n="optExtraRounded">extra rounded</option></select>
+        </div>
+        <div class="col-12 col-sm-6">
+          <label class="form-label small mb-1" for="dotsColorMode" data-i18n="lblColorMode">Fill type</label>
+          <select id="dotsColorMode" data-key="dotsColorMode" class="form-select form-select-sm"><option value="single" data-i18n="optSingle">single color</option><option value="gradient" data-i18n="optGradient">gradient</option></select>
+        </div>
+        <div class="col-12" data-show="dotsColorMode=single">
+          <div class="col-12">
+            <label class="form-label small mb-1" for="dotsColor" data-i18n="lblColor">Color</label>
+            <input id="dotsColor" data-key="dotsColor" type="color" class="form-control form-control-color">
+          </div>
+        </div>
+        <div class="col-12" data-show="dotsColorMode=gradient"><div class="row g-2">
+        <div class="col-12">
+          <label class="form-label small mb-1" for="dotsGradientType" data-i18n="lblGradientType">Gradient type</label>
+          <select id="dotsGradientType" data-key="dotsGradientType" class="form-select form-select-sm"><option value="linear" data-i18n="optLinear">linear</option><option value="radial" data-i18n="optRadial">radial</option></select>
+        </div>
+        <div class="col-12">
+          <label class="form-label small mb-1" for="dotsGradient1" data-i18n="lblGradient1">Gradient: from</label>
+          <input id="dotsGradient1" data-key="dotsGradient1" type="color" class="form-control form-control-color">
+        </div>
+        <div class="col-12">
+          <label class="form-label small mb-1" for="dotsGradient2" data-i18n="lblGradient2">Gradient: to</label>
+          <input id="dotsGradient2" data-key="dotsGradient2" type="color" class="form-control form-control-color">
+        </div>
+        <div class="col-12">
+          <label class="form-label small mb-1 d-flex justify-content-between" for="dotsRotation"><span data-i18n="lblRotation">Gradient rotation, °</span><output id="dotsRotationOut" class="text-secondary"></output></label>
+          <input id="dotsRotation" data-key="dotsRotation" type="range" min="0" max="360" step="1" class="form-range">
+        </div>
+        </div></div>
+      </div>
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-bounding-box-circles" aria-hidden="true"></i><span data-i18n="cardCornersSquare">Corners — outer squares</span></summary>
+    <div class="ol-sec-body">
+      <div class="row g-2">
+        <div class="col-12 col-sm-6">
+          <label class="form-label small mb-1" for="cornersSquareType" data-i18n="lblStyle">Style</label>
+          <select id="cornersSquareType" data-key="cornersSquareType" class="form-select form-select-sm"><option value="dot" data-i18n="optDot">dot</option><option value="square" data-i18n="optSquare">square</option><option value="extra-rounded" data-i18n="optExtraRounded">extra rounded</option><option value="rounded" data-i18n="optRounded">rounded</option><option value="dots" data-i18n="optDots">dots</option><option value="classy" data-i18n="optClassy">classy</option><option value="classy-rounded" data-i18n="optClassyRounded">classy rounded</option></select>
+        </div>
+        <div class="col-12 col-sm-6">
+          <label class="form-label small mb-1" for="cornersSquareColorMode" data-i18n="lblColorMode">Fill type</label>
+          <select id="cornersSquareColorMode" data-key="cornersSquareColorMode" class="form-select form-select-sm"><option value="single" data-i18n="optSingle">single color</option><option value="gradient" data-i18n="optGradient">gradient</option></select>
+        </div>
+        <div class="col-12" data-show="cornersSquareColorMode=single">
+          <div class="col-12">
+            <label class="form-label small mb-1" for="cornersSquareColor" data-i18n="lblColor">Color</label>
+            <input id="cornersSquareColor" data-key="cornersSquareColor" type="color" class="form-control form-control-color">
+          </div>
+        </div>
+        <div class="col-12" data-show="cornersSquareColorMode=gradient"><div class="row g-2">
+        <div class="col-12">
+          <label class="form-label small mb-1" for="cornersSquareGradientType" data-i18n="lblGradientType">Gradient type</label>
+          <select id="cornersSquareGradientType" data-key="cornersSquareGradientType" class="form-select form-select-sm"><option value="linear" data-i18n="optLinear">linear</option><option value="radial" data-i18n="optRadial">radial</option></select>
+        </div>
+        <div class="col-12">
+          <label class="form-label small mb-1" for="cornersSquareGradient1" data-i18n="lblGradient1">Gradient: from</label>
+          <input id="cornersSquareGradient1" data-key="cornersSquareGradient1" type="color" class="form-control form-control-color">
+        </div>
+        <div class="col-12">
+          <label class="form-label small mb-1" for="cornersSquareGradient2" data-i18n="lblGradient2">Gradient: to</label>
+          <input id="cornersSquareGradient2" data-key="cornersSquareGradient2" type="color" class="form-control form-control-color">
+        </div>
+        <div class="col-12">
+          <label class="form-label small mb-1 d-flex justify-content-between" for="cornersSquareRotation"><span data-i18n="lblRotation">Gradient rotation, °</span><output id="cornersSquareRotationOut" class="text-secondary"></output></label>
+          <input id="cornersSquareRotation" data-key="cornersSquareRotation" type="range" min="0" max="360" step="1" class="form-range">
+        </div>
+        </div></div>
+      </div>
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-record-circle" aria-hidden="true"></i><span data-i18n="cardCornersDot">Corners — inner dots</span></summary>
+    <div class="ol-sec-body">
+      <div class="row g-2">
+        <div class="col-12 col-sm-6">
+          <label class="form-label small mb-1" for="cornersDotType" data-i18n="lblStyle">Style</label>
+          <select id="cornersDotType" data-key="cornersDotType" class="form-select form-select-sm"><option value="dot" data-i18n="optDot">dot</option><option value="square" data-i18n="optSquare">square</option><option value="rounded" data-i18n="optRounded">rounded</option><option value="dots" data-i18n="optDots">dots</option><option value="classy" data-i18n="optClassy">classy</option><option value="classy-rounded" data-i18n="optClassyRounded">classy rounded</option><option value="extra-rounded" data-i18n="optExtraRounded">extra rounded</option></select>
+        </div>
+        <div class="col-12 col-sm-6">
+          <label class="form-label small mb-1" for="cornersDotColorMode" data-i18n="lblColorMode">Fill type</label>
+          <select id="cornersDotColorMode" data-key="cornersDotColorMode" class="form-select form-select-sm"><option value="single" data-i18n="optSingle">single color</option><option value="gradient" data-i18n="optGradient">gradient</option></select>
+        </div>
+        <div class="col-12" data-show="cornersDotColorMode=single">
+          <div class="col-12">
+            <label class="form-label small mb-1" for="cornersDotColor" data-i18n="lblColor">Color</label>
+            <input id="cornersDotColor" data-key="cornersDotColor" type="color" class="form-control form-control-color">
+          </div>
+        </div>
+        <div class="col-12" data-show="cornersDotColorMode=gradient"><div class="row g-2">
+        <div class="col-12">
+          <label class="form-label small mb-1" for="cornersDotGradientType" data-i18n="lblGradientType">Gradient type</label>
+          <select id="cornersDotGradientType" data-key="cornersDotGradientType" class="form-select form-select-sm"><option value="linear" data-i18n="optLinear">linear</option><option value="radial" data-i18n="optRadial">radial</option></select>
+        </div>
+        <div class="col-12">
+          <label class="form-label small mb-1" for="cornersDotGradient1" data-i18n="lblGradient1">Gradient: from</label>
+          <input id="cornersDotGradient1" data-key="cornersDotGradient1" type="color" class="form-control form-control-color">
+        </div>
+        <div class="col-12">
+          <label class="form-label small mb-1" for="cornersDotGradient2" data-i18n="lblGradient2">Gradient: to</label>
+          <input id="cornersDotGradient2" data-key="cornersDotGradient2" type="color" class="form-control form-control-color">
+        </div>
+        <div class="col-12">
+          <label class="form-label small mb-1 d-flex justify-content-between" for="cornersDotRotation"><span data-i18n="lblRotation">Gradient rotation, °</span><output id="cornersDotRotationOut" class="text-secondary"></output></label>
+          <input id="cornersDotRotation" data-key="cornersDotRotation" type="range" min="0" max="360" step="1" class="form-range">
+        </div>
+        </div></div>
+      </div>
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-palette" aria-hidden="true"></i><span data-i18n="cardBackground">Background</span></summary>
+    <div class="ol-sec-body">
+
+      <div id="bgBlock"></div>
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-image" aria-hidden="true"></i><span data-i18n="cardLogo">Logo / image in the center</span></summary>
+    <div class="ol-sec-body">
+      <div class="row g-2">
+        <div class="col-12">
+          <label class="form-label small mb-1" for="imageUrl" data-i18n="lblImageUrl">Image URL</label>
+          <input id="imageUrl" data-key="imageUrl" type="url" class="form-control form-control-sm" placeholder="https://">
+        </div>
+        <div class="col-12">
+          <label class="form-label small mb-1" for="imageFile" data-i18n="lblImageFile">Or upload a file</label>
+          <input id="imageFile" type="file" accept="image/*,.heic,.heif,.avif,.jxl,.tif,.tiff,.psd,.xcf,.ico,.cur,.bmp,.dds,.exr,.hdr,.tga,.pcx,.ppm,.pgm,.pbm,.pnm,.jp2,.j2k,.dng,.cr2,.cr3,.nef,.arw,.orf,.rw2,.raf,.svg" class="form-control form-control-sm">
+        </div>
+        <div class="col-12">
+          <label class="form-label small mb-1 d-flex justify-content-between" for="imageSize"><span data-i18n="lblImageSize">Image size</span><output id="imageSizeOut" class="text-secondary"></output></label>
+          <input id="imageSize" data-key="imageSize" type="range" min="0.1" max="0.7" step="0.01" class="form-range">
+        </div>
+        <div class="col-12 col-sm-6">
+          <label class="form-label small mb-1" for="imageMargin" data-i18n="lblImageMargin">Image margin</label>
+          <input id="imageMargin" data-key="imageMargin" type="number" min="0" max="80" step="1" class="form-control form-control-sm">
+        </div>
+        <div class="col-12 col-sm-6">
+          <label class="form-label small mb-1" for="crossOrigin" data-i18n="lblCrossOrigin">Image request (CORS)</label>
+          <select id="crossOrigin" data-key="crossOrigin" class="form-select form-select-sm"><option value="anonymous" data-i18n="optAnonymous">without credentials</option><option value="use-credentials" data-i18n="optCredentials">with credentials</option><option value="" data-i18n="optNotSet">not set</option></select>
+        </div>
+        <div class="col-12">
+          <div class="form-check"><input id="hideBackgroundDots" data-key="hideBackgroundDots" type="checkbox" class="form-check-input"><label class="form-check-label small" for="hideBackgroundDots" data-i18n="lblHideDots">Hide dots under the image</label></div>
+        </div>
+        <div class="col-12">
+          <div class="form-check"><input id="saveAsBlob" data-key="saveAsBlob" type="checkbox" class="form-check-input"><label class="form-check-label small" for="saveAsBlob" data-i18n="lblSaveAsBlob">Embed the image in the file (saveAsBlob)</label></div>
+        </div>
+        <div class="col-12">
+          <button id="clearLogo" type="button" class="btn btn-sm btn-outline-danger"><i class="bi bi-x-circle me-1"></i><span data-i18n="btnClearLogo">Remove logo</span></button>
+        </div>
+      </div>
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-stars" aria-hidden="true"></i><span data-i18n="cardPreset">Presets and frame</span></summary>
+    <div class="ol-sec-body">
+      <div class="row g-2">
+        <div class="col-12 col-sm-7">
+          <label class="form-label small mb-1" for="preset" data-i18n="lblPreset">Preset</label>
+          <select id="preset" class="form-select form-select-sm"><option value="" data-i18n="optChoose">choose…</option><option value="openlibs" data-i18n="presetOpenlibs">OpenLibs green</option><option value="classic" data-i18n="presetClassic">Classic black</option><option value="purple" data-i18n="presetPurple">Purple gradient</option><option value="transparent" data-i18n="presetTransparent">Transparent SVG</option></select>
+        </div>
+        <div class="col-12 col-sm-5 d-flex align-items-end">
+          <button id="reset" type="button" class="btn btn-sm btn-outline-secondary w-100"><i class="bi bi-arrow-repeat me-1"></i><span data-i18n="btnReset">Reset all</span></button>
+        </div>
+        <div class="col-12">
+          <div class="form-check"><input id="enableBorder" data-key="enableBorder" type="checkbox" class="form-check-input"><label class="form-check-label small" for="enableBorder" data-i18n="lblBorder">Frame (SVG render only)</label></div>
+        </div>
+        <div class="col-12 col-sm-6">
+          <label class="form-label small mb-1" for="borderColor" data-i18n="lblBorderColor">Frame color</label>
+          <input id="borderColor" data-key="borderColor" type="color" class="form-control form-control-color">
+        </div>
+        <div class="col-12 col-sm-6">
+          <label class="form-label small mb-1" for="borderWidth" data-i18n="lblBorderWidth">Frame width</label>
+          <input id="borderWidth" data-key="borderWidth" type="number" min="1" max="80" step="1" class="form-control form-control-sm">
+        </div>
+        <div class="col-12">
+          <label class="form-label small mb-1 d-flex justify-content-between" for="borderRadius"><span data-i18n="lblBorderRadius">Frame rounding</span><output id="borderRadiusOut" class="text-secondary"></output></label>
+          <input id="borderRadius" data-key="borderRadius" type="range" min="0" max="160" step="1" class="form-range">
+        </div>
+      </div>
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-braces" aria-hidden="true"></i><span data-i18n="cardJson">JSON options</span></summary>
+    <div class="ol-sec-body">
+
+      <label class="small text-secondary d-block" for="config" data-i18n="jsonDesc">This is the object passed to new QRCodeStyling(options). You can edit it and apply it.</label>
+      <details class="mt-2"><summary class="cursor-pointer">JSON</summary>
+        <textarea class="form-control my-2 font-monospace small" id="config" rows="10" spellcheck="false"></textarea>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-outline-primary btn-sm" id="applyConfig" type="button" data-i18n="btnApplyJson">Apply data (JSON)</button>
+          <button class="btn btn-outline-primary btn-sm" id="copyConfig" type="button" data-i18n="btnCopyJson">Copy JSON</button>
+        </div>
+      </details>
+
+    </div>
+  </details>
+</template>

@@ -1,0 +1,44 @@
+{
+ "sections": [
+  [
+   "Erste Schritte",
+   "Die Vorschau ist rechts (auf dem Handy oben) und ändert sich mit jeder Einstellung; die Einstellungskarten sind links (auf dem Handy unten). Geben Sie Text oder einen Link unter „QR-Daten“ ein, gestalten Sie den Code in den Karten darunter und öffnen Sie dann „Export“ in der Werkzeugleiste, um das Bild herunterzuladen."
+  ],
+  [
+   "QR-Daten",
+   "Das Textfeld nimmt einfachen Text, einen Link oder fertigen WLAN- oder vCard-Text auf. Breite und Höhe legen die Bildgröße in Pixeln fest, der Rand den leeren Abstand um den Code, den Kameras brauchen. Rendern: SVG (Vektor, in jeder Größe scharf) oder Canvas (Raster). QR-Form: Quadrat oder Kreis."
+  ],
+  [
+   "QR-Optionen",
+   "Die Typnummer ist die QR-Version (1–40); 0 wählt sie automatisch passend zur Textlänge. Der Modus ist die Kodierung; Byte eignet sich für jeden Text. Die Fehlerkorrektur (L, M, Q, H) gibt an, wie viel vom Code verdeckt sein darf und er dennoch lesbar bleibt; mit Logo Q oder H wählen."
+  ],
+  [
+   "Punkte und Ecken",
+   "Wählen Sie die Form der Punkte, der drei äußeren Eckquadrate und der Punkte darin. Jedes Element hat eine eigene Füllung: eine Farbe oder einen linearen bzw. radialen Verlauf zwischen zwei Farben mit Drehwinkel. Jedes Farbfeld hat eine Farbschaltfläche und ein Feld für einen ImageMagick-Farbnamen."
+  ],
+  [
+   "Hintergrund",
+   "Der Hintergrund ist eine Farbe, ein Verlauf oder transparent (um den Code auf jedes Design zu legen; als PNG, WebP oder SVG speichern). Achten Sie auf starken Kontrast: Dunkle Punkte auf hellem Hintergrund lassen sich am besten lesen."
+  ],
+  [
+   "Bild im Hintergrund",
+   "Wählen Sie in der Karte „Hintergrund“ „Bild“ und eine Datei, oder senden Sie ein Bild aus einer anderen App hierher und haken Sie „Wohin einfügen: Hintergrund“ an. „Einpassen“: Füllen, Einpassen, Strecken oder Kacheln; „Deckkraft“ macht es heller. Die Punkte müssen deutlich dunkler bleiben als das Bild, damit der Code lesbar ist."
+  ],
+  [
+   "Logo in der Mitte",
+   "Fügen Sie einen Bildlink ein oder laden Sie eine Datei hoch (eine hochgeladene Datei wird im Projekt gespeichert). Die Bildgröße ist der Anteil des Codes, den das Logo einnimmt (0,3–0,35 ist ein guter Wert), der Bildabstand der Freiraum darum. „Punkte unter dem Bild ausblenden“ entfernt die Punkte hinter dem Logo. „Logo entfernen“ nimmt es weg."
+  ],
+  [
+   "Vorlagen und Rahmen",
+   "Eine Vorlage ersetzt Farben und Formen durch einen fertigen Stil; „Alles zurücksetzen“ stellt alle Einstellungen auf den Anfang zurück. Der Rahmen zeichnet eine abgerundete Umrandung um den Code mit eigener Farbe, Breite und Rundung; er funktioniert nur beim SVG-Rendern."
+  ],
+  [
+   "JSON-Optionen",
+   "Das Textfeld zeigt das Optionsobjekt, das an new QRCodeStyling(options) übergeben wird. Kopieren Sie es für Ihren eigenen Code oder bearbeiten Sie es und klicken Sie auf „JSON anwenden“."
+  ],
+  [
+   "Export, Import, Rückgängig und Protokoll",
+   "Geben Sie unter „Export“ einen Dateinamen ein, wählen Sie PNG, JPEG, WebP oder SVG und klicken Sie auf „Bild herunterladen“, oder speichern Sie alle Einstellungen samt Logo als Projekt. „Import“ lädt ein solches Projekt oder eine JSON-Optionsdatei; dort wird auch ungespeicherte Arbeit wiederhergestellt. Strg+Z / Strg+Y machen rückgängig und wiederholen, Strg+S öffnet den Export; das Protokoll listet Aktionen und Fehler."
+  ]
+ ]
+}
