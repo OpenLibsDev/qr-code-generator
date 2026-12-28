@@ -1,5 +1,7 @@
 # QR code generator
 
+[![npm](https://img.shields.io/npm/v/@openlibsdev/qr-code-generator?label=npm&color=0d6efd)](https://www.npmjs.com/package/@openlibsdev/qr-code-generator) [![CI](https://github.com/OpenLibsDev/qr-code-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/OpenLibsDev/qr-code-generator/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-198754)](https://github.com/OpenLibsDev/qr-code-generator/blob/main/LICENSE) [![Texts in 29 languages](https://img.shields.io/badge/texts-29_languages-6f42c1)](https://openlibs.dev/en/lib/qr-code-generator/)
+
 **Styled QR codes: dot and corner shapes, colors and gradients, a logo in the middle, frames with a caption. Export to PNG, JPEG, WebP and SVG. Built on qr-code-styling.**
 
 [Live app](https://openlibs.dev/en/app/qr-code-generator/) · [Documentation](https://openlibs.dev/en/lib/qr-code-generator/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/qr-code-generator) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
@@ -10,6 +12,8 @@
 - **the app** — `import { init } from "@openlibsdev/qr-code-generator/ui"`: the same app as on openlibs.dev, with its HTML template, styles, texts in 29 languages and a light and a dark theme, built on [App-Kit](https://github.com/OpenLibsDev/app-kit).
 
 It runs in the browser: files are processed on the device and are not uploaded anywhere. Free, no sign-up.
+
+**Documentation in 29 languages:** [العربية](https://openlibs.dev/ar/lib/qr-code-generator/) · [བོད་ཡིག](https://openlibs.dev/bo/lib/qr-code-generator/) · [Català](https://openlibs.dev/ca/lib/qr-code-generator/) · [Čeština](https://openlibs.dev/cs/lib/qr-code-generator/) · [Deutsch](https://openlibs.dev/de/lib/qr-code-generator/) · [English](https://openlibs.dev/en/lib/qr-code-generator/) · [Español](https://openlibs.dev/es/lib/qr-code-generator/) · [Euskara](https://openlibs.dev/eu/lib/qr-code-generator/) · [فارسی](https://openlibs.dev/fa/lib/qr-code-generator/) · [Français](https://openlibs.dev/fr/lib/qr-code-generator/) · [עברית](https://openlibs.dev/he/lib/qr-code-generator/) · [हिन्दी](https://openlibs.dev/hi/lib/qr-code-generator/) · [Hrvatski](https://openlibs.dev/hr/lib/qr-code-generator/) · [Magyar](https://openlibs.dev/hu/lib/qr-code-generator/) · [Bahasa Indonesia](https://openlibs.dev/id/lib/qr-code-generator/) · [Íslenska](https://openlibs.dev/is/lib/qr-code-generator/) · [Italiano](https://openlibs.dev/it/lib/qr-code-generator/) · [日本語](https://openlibs.dev/ja/lib/qr-code-generator/) · [한국어](https://openlibs.dev/ko/lib/qr-code-generator/) · [Polski](https://openlibs.dev/pl/lib/qr-code-generator/) · [Português](https://openlibs.dev/pt/lib/qr-code-generator/) · [Português (Brasil)](https://openlibs.dev/pt-BR/lib/qr-code-generator/) · [Română](https://openlibs.dev/ro/lib/qr-code-generator/) · [Русский](https://openlibs.dev/ru/lib/qr-code-generator/) · [Shqip](https://openlibs.dev/sq/lib/qr-code-generator/) · [Türkçe](https://openlibs.dev/tr/lib/qr-code-generator/) · [Українська](https://openlibs.dev/uk/lib/qr-code-generator/) · [简体中文](https://openlibs.dev/zh-Hans/lib/qr-code-generator/) · [繁體中文](https://openlibs.dev/zh-Hant/lib/qr-code-generator/)
 
 ## Install
 
@@ -86,6 +90,16 @@ Some files are loaded only when they are needed (`@imagemagick/magick-wasm`, `@i
 - `QrCodeGenerator.withBackground(state, bg)` — Settings with the given background (an ImageForge.Background description: none, a color, a gradient or a picture).
 
 The full reference, in 29 languages: https://openlibs.dev/en/lib/qr-code-generator/ · TypeScript types: `index.d.ts`.
+
+## React, Vue and Svelte
+
+Ready components, one file each: they draw when they mount, follow new props and clean up when they unmount.
+
+- React 18 and 19: [`examples/react/QrCode.jsx`](https://github.com/OpenLibsDev/qr-code-generator/blob/main/examples/react/QrCode.jsx)
+- Vue 3 (`<script setup>`): [`examples/vue/QrCode.vue`](https://github.com/OpenLibsDev/qr-code-generator/blob/main/examples/vue/QrCode.vue)
+- Svelte 5 (runes): [`examples/svelte/QrCode.svelte`](https://github.com/OpenLibsDev/qr-code-generator/blob/main/examples/svelte/QrCode.svelte)
+
+Install the library with npm, and give the page the import map of the files it loads at run time (above). With server rendering (Next.js, Nuxt, SvelteKit), show the component only in the browser. On the [documentation page](https://openlibs.dev/en/lib/qr-code-generator/#usage) each one opens as a ready Vite project on StackBlitz.
 
 ## The app
 
@@ -202,12 +216,16 @@ It loads the package's own files from `../src/` and the rest from jsDelivr.
 | [bootstrap-icons](https://icons.getbootstrap.com/) | 1.11.3 | MIT |
 | [dejavu-fonts-ttf](https://dejavu-fonts.github.io/) | 2.37.3 | Bitstream-Vera |
 | [Google Fonts](https://fonts.google.com/) |  | OFL-1.1 (each font its own) |
-| [harfbuzzjs](https://www.npmjs.com/package/harfbuzzjs) |  | ? |
+| [harfbuzzjs](https://harfbuzz.github.io/harfbuzzjs) | 1.6.4 | MIT |
 | [imagetracerjs](https://github.com/jankovicsandras/imagetracerjs#readme) | 1.2.6 | Unlicense |
 | [jspdf](https://github.com/parallax/jsPDF) | 4.2.1 | MIT |
 | [qr-code-styling](https://qr-code-styling.com) | 1.9.2 | MIT |
 
 Each is loaded from its own address (jsDelivr, esm.sh, unpkg or the import map you give); this package holds none of their files.
+
+## Contributing
+
+Bug reports, ideas and better translations are welcome: see [CONTRIBUTING.md](https://github.com/OpenLibsDev/qr-code-generator/blob/main/CONTRIBUTING.md). A security problem: please report it privately, as [SECURITY.md](https://github.com/OpenLibsDev/qr-code-generator/blob/main/SECURITY.md) says.
 
 ## License
 

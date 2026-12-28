@@ -32,13 +32,18 @@
   },
   "keywords": [
     "openlibs",
-    "esm",
     "browser",
-    "bootstrap",
-    "i18n",
+    "esm",
+    "qr-code",
+    "qrcode",
     "qr",
-    "code",
-    "generator"
+    "qr-code-generator",
+    "qr-code-styling",
+    "logo",
+    "svg",
+    "png",
+    "bootstrap",
+    "i18n"
   ],
   "license": "MIT",
   "author": {
