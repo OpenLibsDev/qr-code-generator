@@ -6,6 +6,13 @@
 
 [Live app](https://openlibs.dev/en/app/qr-code-generator/) · [Documentation](https://openlibs.dev/en/lib/qr-code-generator/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/qr-code-generator) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
 
+<a href="https://openlibs.dev/en/app/qr-code-generator/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OpenLibsDev/qr-code-generator/main/.github/screenshots/dark.png">
+    <img src="https://raw.githubusercontent.com/OpenLibsDev/qr-code-generator/main/.github/screenshots/light.png" alt="QR code generator: the app" width="880">
+  </picture>
+</a>
+
 `@openlibsdev/qr-code-generator` is the code of the free [QR code generator](https://openlibs.dev/en/app/qr-code-generator/) app on OpenLibs, in two parts:
 
 - **the library** — `import QrCodeGenerator from "@openlibsdev/qr-code-generator"`: an ES module with no interface and no texts, for your own UI;
